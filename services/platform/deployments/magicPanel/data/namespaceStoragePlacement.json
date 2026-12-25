@@ -1,0 +1,23 @@
+{
+    "index": 1,
+    "name": "namespace-storage-placement",
+    "pkgPath": "/panel/database",
+    "overwrite": false,
+    "namespace": [
+        {
+            "name": "panel",
+            "values": [
+                {
+                    "id": 1,
+                    "targetNamespace": "",
+                    "instance": {
+                        "id": 1
+                    },
+                    "mode": "shared",
+                    "status": "active",
+                    "resourceVersion": 1
+                }
+            ]
+        }
+    ]
+}

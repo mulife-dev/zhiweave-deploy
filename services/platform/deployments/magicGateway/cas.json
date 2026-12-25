@@ -1,0 +1,70 @@
+{
+  "apiVersion": "magic.cas/v1",
+  "applicationRef": {
+    "uuid": "89d45e11c5fc4e8897a9340c2f3de975",
+    "name": "magicGateway"
+  },
+  "namespaces": [
+    {
+      "key": "panel",
+      "name": "panel",
+      "description": "Platform control namespace",
+      "status": "enabled",
+      "scopeNamespaces": [
+        "*"
+      ],
+      "accounts": []
+    }
+  ],
+  "roles": [
+    {
+      "key": "control",
+      "name": "Gateway Runtime Access",
+      "group": "runtime",
+      "description": "Allows magicGateway to resolve service subscriptions.",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "cas.accounts.read",
+          "cas.endpoints.read",
+          "cas.roles.read",
+          "cas.resource-tokens.check",
+          "cas.subject-authorizations.check"
+        ]
+      },
+      "scene": "operations",
+      "namespaceMode": "namespace",
+      "subjectKinds": [
+        "service"
+      ],
+      "humanAssignable": false
+    }
+  ],
+  "profiles": [],
+  "identities": [
+    {
+      "key": "control",
+      "kind": "service",
+      "namespaceRef": "panel",
+      "runtimeBinding": "controlClient",
+      "credentialRef": "control",
+      "audiences": [
+        "api://management"
+      ],
+      "scopeRefs": [
+        "cas.accounts.read",
+        "cas.endpoints.read",
+        "cas.roles.read",
+        "cas.resource-tokens.check",
+        "cas.subject-authorizations.check"
+      ],
+      "roleRefs": [
+        "control"
+      ],
+      "endpointRoleRefs": [
+        "control"
+      ]
+    }
+  ],
+  "runtimeSecurityBindings": []
+}

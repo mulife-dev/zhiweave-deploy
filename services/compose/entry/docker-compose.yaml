@@ -1,0 +1,31 @@
+services:
+    traefik:
+      image: 'docker.io/traefik:v2.11.33'
+      container_name: 'traefik'
+      command: --configFile=traefik.toml
+      restart: always
+      logging:
+        driver: "json-file"
+        options:
+          max-size: "100m"
+          max-file: "5"
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - ${CONFIG_PATH}/traefik:/etc/traefik
+        - ${WORKSPACE_ROOT_PATH}/services/runtime/ingress/traefik.toml:/etc/traefik/traefik.toml:ro
+        - ${SECRET_PATH}/tls:/etc/traefik/tls:ro
+        - ${SECRET_PATH}/tls/acme:/etc/traefik/acme
+        # The file provider does not recurse into dynamic/runtime. Initialization
+        # materializes platform routes beside generated routes in this single
+        # flat, read-only projection.
+        - ${WORKSPACE_ROOT_PATH}/services/runtime/traefik:/etc/traefik/dynamic:ro
+      networks:
+        - mulife-vip
+      ports:
+        - 80:80
+        - 443:443
+
+networks:
+  mulife-vip:
+    name: ${SERVICES_NETWORK}
+    external: true

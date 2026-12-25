@@ -1,0 +1,61 @@
+endpointName = "magicBase"
+bindPort = 8080
+
+[database]
+dbServer = "postgres:5432"
+dbName = "magicplatform_db"
+schemaName = "core"
+username = ""
+password = ""
+maxConnNum = 40
+
+[bootstrap]
+applicationRoot = "/var/app/config/bootstrap"
+
+[runtime]
+instanceFile = "/var/app/config/runtime-instance.json"
+stateDirectory = "/var/app/data/runtime-execution"
+# Base reports execution observations to the fixed Panel control owner. The
+# endpoint is an internal origin plus the Panel API version; the route itself
+# is owned by Runner and cannot be overridden by an application package.
+receiptEndpoint = "http://magicpanel:8080"
+receiptKeyFile = "/var/app/secret/runtime-receipt-key"
+entityChangeCallbackTokenFile = "/var/app/secret/runtime-instance/entity-change-callback-token"
+entityChangeAllowedHosts = "magicgateway"
+
+# This capability permits only magicCas to read the Account PasswordHash
+# through magicBase's narrow private-storage endpoint. The placeholder is
+# replaced from the root-owned deployment secret during setup.
+[[privateStorage.capabilities]]
+accessKeyFile = "/var/app/secret/cas/private-storage-access-key"
+applicationUUID = "9baf0ead34614e7494b0d1ed9e81bff8"
+
+# magicPanel BFF has a separate deployment-provisioned private-storage
+# capability. The logical binding is declared by its cas.json; this is only
+# the magicBase-side bootstrap projection required before Panel starts.
+[[privateStorage.capabilities]]
+applicationUUID = "5b915b5f2c8349c4ae3d2a25eb04d79a"
+accessKeyFile = "/var/app/secret/runtime/security/5b915b5f2c8349c4ae3d2a25eb04d79a/bff-private-storage"
+
+[monitoring]
+enabled = true
+
+# Fixed Base owns operation-log retention. Assignment-only Base does not run this cleanup.
+[logging.operationLog]
+retentionDays = 30
+cleanupIntervalSeconds = 300
+cleanupBatchSize = 500
+cleanupMaxBatches = 20
+
+# Shared daily quota authority: keep today's usage plus seven completed dates.
+# Only the initialization Base runs bounded cleanup; runtime Base keeps reserving.
+[quota.dailyReservation]
+retentionDays = 7
+cleanupIntervalSeconds = 300
+cleanupBatchSize = 500
+cleanupMaxBatches = 20
+
+# Only these operator-owned proxies may supply access-source metadata.
+[http.source]
+trustedProxyCIDRs = ""
+trustedProxyHosts = "traefik,magicpanel,magicgateway"

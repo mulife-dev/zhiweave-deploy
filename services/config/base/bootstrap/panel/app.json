@@ -1,0 +1,19 @@
+{
+  "uuid": "5b915b5f2c8349c4ae3d2a25eb04d79a",
+  "name": "magicPanel",
+  "pkgPrefix": "panel",
+  "icon": "/static/files/share/panel/icon.svg",
+  "catalog": "inner",
+  "domain": "mulife.vip",
+  "description": "inner application",
+  "artifact": "magicPanel@v1.3.0",
+  "storageRequired": true,
+  "database": {
+    "dbServer": "postgres:5432",
+    "dbName": "magicplatform_db",
+    "schemaName": "core",
+    "username": "",
+    "password": "",
+    "maxConnNum": 64
+  }
+}

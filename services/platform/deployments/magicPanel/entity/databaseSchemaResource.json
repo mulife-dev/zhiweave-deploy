@@ -1,0 +1,329 @@
+{
+    "id": 0,
+    "name": "schema-resource",
+    "showName": "Schema 资源",
+    "icon": "",
+    "pkgPath": "/panel/database",
+    "description": "Schema 资源资源",
+    "fields": [
+        {
+            "name": "id",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "database",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "database",
+                "pkgPath": "/panel/database",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "database",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "namespace",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "name",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "name",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "username",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "username",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "credentialRef",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "credentialRef",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "password",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "password",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "wo",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "maxConnections",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "maxConnections",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "status",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "resourceVersion",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "resourceVersion",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "updateTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "recycledAt",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "recycledAt",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "purgedAt",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "purgedAt",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        }
+    ],
+    "blockInfo": null,
+    "serviceExpose": null,
+    "version": "0.0.1",
+    "status": 2
+}

@@ -1,0 +1,43 @@
+{
+    "index": 1,
+    "name": "publication",
+    "pkgPath": "/panel/hub",
+    "overwrite": false,
+    "namespace": [
+        {
+            "name": "panel",
+            "values": [
+                {
+                    "id": 1,
+                    "service": {
+                        "id": 1
+                    },
+                    "status": 1,
+                    "visibleScope": "*",
+                    "maxSubscriptions": 0,
+                    "maxQPS": 0,
+                    "dailyQuota": 0,
+                    "allowSubscription": true,
+                    "requireApproval": true,
+                    "namespace": "panel",
+                    "ownerNamespace": "panel"
+                },
+                {
+                    "id": 2,
+                    "service": {
+                        "id": 2
+                    },
+                    "status": 1,
+                    "visibleScope": "*",
+                    "maxSubscriptions": 0,
+                    "maxQPS": 0,
+                    "dailyQuota": 0,
+                    "allowSubscription": true,
+                    "requireApproval": true,
+                    "namespace": "panel",
+                    "ownerNamespace": "panel"
+                }
+            ]
+        }
+    ]
+}

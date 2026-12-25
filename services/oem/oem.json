@@ -1,0 +1,21 @@
+{
+  "schema": "magic.oem/v1",
+  "product": {
+    "brandName": "织新 ZhiWeave",
+    "platformName": "织新平台",
+    "platformShortName": "织新",
+    "englishName": "ZhiWeave Platform",
+    "slogan": "连接数据与智能，织就每一种新可能",
+    "brandingFeatureAltText": "安全可靠、高效稳定、开放集成、智能分析",
+    "footerTemplate": "Copyright © {year} mulife.vip"
+  },
+  "access": {
+    "baseDomain": "local.vpc"
+  },
+  "assets": {
+    "brandIcon": "",
+    "favicon": "",
+    "desktopBrandingFeature": "assets/branding-feature-desktop.png",
+    "mobileBrandingFeature": "assets/branding-feature-mobile.png"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "uuid": "09c577cc393c40d3bf1598c3376c968e",
+  "name": "magicFile",
+  "catalog": "inner",
+  "domain": "mulife.vip",
+  "description": "inner application",
+  "artifact": "magicFile@v1.3.0",
+  "storageRequired": true,
+  "database": {
+    "dbServer": "postgres:5432",
+    "dbName": "magicplatform_db",
+    "schemaName": "file",
+    "username": "",
+    "password": "",
+    "maxConnNum": 25
+  }
+}

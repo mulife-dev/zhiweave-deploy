@@ -1,0 +1,49 @@
+{
+  "apiVersion": "magic.application/v1",
+  "applicationRef": {"uuid": "5b915b5f2c8349c4ae3d2a25eb04d79a", "name": "magicPanel"},
+  "releaseRef": {"application": "magicPanel", "version": "0.0.1"},
+  "runtime": {
+    "bootstrap": {
+      "apiVersion": "magic.runtime-bootstrap-plan/v1",
+      "namespace": "panel",
+      "defaultExecutionInstanceId": "platform-base",
+      "defaultGatewayInstanceId": "platform-gateway",
+      "instances": [
+        {
+          "id": "platform-base", "kind": "base", "name": "默认执行实例",
+          "address": "http://magicbase:8080", "namespaceScope": "*",
+          "incarnation": "initial-base",
+          "bootstrapApplications": [
+            "09c577cc393c40d3bf1598c3376c968e",
+            "5b915b5f2c8349c4ae3d2a25eb04d79a",
+            "89d45e11c5fc4e8897a9340c2f3de975",
+            "8d3f5398da4e437ca918477acf286a0a",
+            "9baf0ead34614e7494b0d1ed9e81bff8"
+          ]
+        },
+        {
+          "id": "platform-gateway", "kind": "gateway", "name": "默认接入实例",
+          "address": "http://magicgateway:8080", "namespaceScope": "*",
+          "incarnation": "initial-gateway", "identityKey": "runtime-gateway",
+          "bootstrapApplications": []
+        }
+      ]
+    },
+    "application": {"pkgPrefix": "panel", "icon": "/static/files/share/panel/icon.svg", "catalog": "inner", "description": "Platform control plane", "storageRequired": true},
+    "listeners": [{"key": "http", "protocol": "http", "port": 8080, "readyPath": "/health/ready"}],
+    "configuration": {
+      "http": {"source": {"trustedProxyCIDRs": "", "trustedProxyHosts": "traefik,magicpanel,magicgateway"}},
+      "endpointName": "magicPanel",
+      "oauth": {"issuer": "https://panel.local.vpc", "resourceAudience": "api://magicrunner"},
+      "web": {"bff": {
+        "publicCASPath": "/api/v1/cas",
+        "redirectPath": "/api/v1/web/auth/callback",
+        "postLogoutRedirectPath": "/login/",
+        "sessionCookieName": "magicpanel_app_session",
+        "sessionCookieSecure": true,
+        "sessionMaxAgeSeconds": 28800,
+        "tokenRefreshLeewaySeconds": 60
+      }}
+    }
+  }
+}

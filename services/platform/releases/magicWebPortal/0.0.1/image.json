@@ -1,0 +1,6 @@
+{
+  "apiVersion": "magic.image/v1",
+  "reference": "docker.io/muidea/magicwebportal",
+  "tag": "master",
+  "digest": "sha256:5088fb44fcc59652dd9198865c08c8c3afd183bef63d17d7749e04c6a123b0f3"
+}

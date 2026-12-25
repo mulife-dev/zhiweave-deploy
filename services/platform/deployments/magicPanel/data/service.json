@@ -1,0 +1,46 @@
+{
+    "index": 0,
+    "name": "service",
+    "pkgPath": "/panel/hub",
+    "namespace": [
+        {
+            "name": "panel",
+            "values": [
+                {
+                    "id": 1,
+                    "key": "nlp_service",
+                    "name": "nlp_service",
+                    "showName": "NLP服务",
+                    "description": "NLP服务，提供文本向量生成，关键词提取服务",
+                    "icon": "🌐",
+                    "address": "/nlp_service/",
+                    "options": "",
+                    "catalog": "inner",
+                    "providerType": "platform",
+                    "providerKey": "magicPanel",
+                    "status": 2,
+                    "accessMode": "gateway",
+                    "namespace": "panel",
+                    "ownerNamespace": "panel"
+                },
+                {
+                    "id": 2,
+                    "key": "file_service",
+                    "name": "file_service",
+                    "showName": "文件服务",
+                    "description": "文件服务，提供文件上传下载及管理服务",
+                    "icon": "📦",
+                    "address": "/file_service/",
+                    "options": "",
+                    "catalog": "inner",
+                    "providerType": "platform",
+                    "providerKey": "magicFile",
+                    "status": 2,
+                    "accessMode": "gateway",
+                    "namespace": "panel",
+                    "ownerNamespace": "panel"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,112 @@
+{
+  "apiVersion": "magic.authorization-catalog/v1",
+  "entries": [
+    {
+      "ownerModule": "/modules/file",
+      "version": "0.0.1",
+      "bindings": [
+        {
+          "scope": "magicfile.management.files.delete",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/files/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "files"
+        },
+        {
+          "scope": "magicfile.management.files.read",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/files/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "files"
+        },
+        {
+          "scope": "magicfile.management.files.write",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/files/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "files"
+        },
+        {
+          "scope": "magicfile.operations.upload-references.read",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/files/upload-references/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "service"
+          ],
+          "resourceKey": "upload-references"
+        },
+        {
+          "scope": "magicfile.operations.upload-references.write",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/files/upload-references/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "service"
+          ],
+          "resourceKey": "upload-references"
+        },
+        {
+          "scope": "magicfile.usage.self-files.read",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/self/files/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "self-files"
+        },
+        {
+          "scope": "magicfile.usage.self-files.write",
+          "audience": "api://magicfile",
+          "privilegeModule": "/modules/file",
+          "privilegePath": "/self/files/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "self-files"
+        }
+      ]
+    }
+  ]
+}

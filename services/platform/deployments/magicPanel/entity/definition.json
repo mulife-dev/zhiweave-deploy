@@ -1,0 +1,581 @@
+{
+    "id": 0,
+    "name": "definition",
+    "showName": "应用定义",
+    "icon": "/static/files/share/panel/application.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/application",
+    "description": "应用定义",
+    "fields": [
+        {
+            "name": "authorization",
+            "description": "应用授权定义（发布冻结，不包含主体分配）",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "authorization",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "packageMembers",
+            "description": "模型应用可选资源和参考数据草稿（仅由专用入口条件保存）",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "packageMembers",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "pageDraft",
+            "description": "模型应用独立页面定义草稿",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "pageDraft",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "functionBlocks",
+            "description": "模型应用独立文件功能块草稿（由专用入口条件保存）",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "functionBlocks",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "actions",
+            "description": "模型应用级脚本业务动作草稿（由专用入口条件保存）",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "actions",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "orchestration",
+            "description": "原生应用编排草稿",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "orchestration",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "snowflake",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "uuid",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "uuid",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "name",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "name",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "showName",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "showName",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "pkgPrefix",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "pkgPrefix",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "icon",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "icon",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "version",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "version",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "catalog",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "catalog",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "email",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "email",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "author",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "author",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "description",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "description",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "uiMeta",
+            "description": "应用 UI 元数据",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "uiMeta",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "runtimeType",
+            "description": "应用运行时类型",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "runtimeType",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": "model-driven"
+            }
+        },
+        {
+            "name": "storage",
+            "description": "应用规范化存储需求合同",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "storage",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "namespace",
+            "description": "所属命名空间",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "input": {
+                        "name": "应用定义",
+                        "unit": "个",
+                        "owner": "/panel/application/definition",
+                        "trigger": "/panel/application/definition/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                },
+                "functions": {
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/application/definition",
+                            "trigger": "/panel/application/definition/:id",
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/application/definition",
+                            "trigger": "/panel/application/definition/:id",
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    }
+                },
+                "teardown": {
+                    "name": "应用定义",
+                    "unit": "个",
+                    "eventID": "/totalizator/unregister/",
+                    "input": {
+                        "owner": "/panel/application/definition",
+                        "trigger": "/panel/application/definition/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                }
+            }
+        },
+        {
+            "id": "09138b378904438fb8f97831fdfae761",
+            "stageInfo": {
+                "functions": {
+                    "insert": {
+                        "eventID": "/operation/logs",
+                        "operationName": "新建",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/operation/logs",
+                        "operationName": "删除",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "update": {
+                        "eventID": "/operation/logs",
+                        "operationName": "更新",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    }
+                }
+            }
+        }
+    ],
+    "uniqueConstraints": [
+        {"name": "uq_definition_namespace_uuid", "fields": ["namespace", "uuid"]},
+        {"name": "uq_definition_namespace_name", "fields": ["namespace", "name"]}
+    ]
+}

@@ -1,0 +1,341 @@
+{
+  "id": 0,
+  "name": "runtime-instance",
+  "showName": "平台注册运行实例；登记不代表就绪或执行授权",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/runtime",
+  "description": "平台注册运行实例；登记不代表就绪或执行授权",
+  "fields": [
+    {
+      "name": "id",
+      "description": "id",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "kind",
+      "description": "kind",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "kind",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "name",
+      "description": "name",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "name",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "address",
+      "description": "address",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "address",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "namespaceScope",
+      "description": "namespaceScope",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "namespaceScope",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "description": "status",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "description": "version",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "incarnation",
+      "description": "incarnation",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "incarnation",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "startupDigest",
+      "description": "startupDigest",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "startupDigest",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "credentialEndpointId",
+      "description": "credentialEndpointId",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "credentialEndpointId",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "credentialClientId",
+      "description": "credentialClientId",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "credentialClientId",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "assignmentVersion",
+      "description": "assignmentVersion",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "assignmentVersion",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "snapshotVersion",
+      "description": "snapshotVersion",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "snapshotVersion",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "appliedSnapshotVersion",
+      "description": "appliedSnapshotVersion",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "appliedSnapshotVersion",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createTime",
+      "description": "createTime",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createTime",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updateTime",
+      "description": "updateTime",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updateTime",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    }
+  ],
+  "blockInfo": []
+}

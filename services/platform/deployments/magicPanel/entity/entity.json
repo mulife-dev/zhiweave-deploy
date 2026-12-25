@@ -1,0 +1,316 @@
+{
+    "id": 0,
+    "name": "entity",
+    "showName": "实体定义",
+    "icon": "/static/files/share/panel/entity.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/application/definition",
+    "description": "实体定义",
+    "fields": [
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "snowflake",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "name",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "name",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "showName",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "showName",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "pkgPath",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "pkgPath",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "description",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "description",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "version",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "version",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "object",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "object",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "writeRules",
+            "description": "版本化实体写入规则",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "writeRules",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "blockInfo",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "blockInfo",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "serviceExpose",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "serviceExpose",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "uiMeta",
+            "description": "实体 UI 元数据",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "uiMeta",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "application",
+            "description": "",
+            "type": {
+                "name": "definition",
+                "pkgPath": "/panel/application",
+                "description": "",
+                "value": 115,
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "application",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "namespace",
+            "description": "所属命名空间",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        }
+    ]
+}

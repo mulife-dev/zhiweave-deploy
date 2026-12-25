@@ -1,0 +1,380 @@
+{
+    "id": 0,
+    "name": "feedback",
+    "showName": "反馈工单",
+    "icon": "/static/files/share/panel/feedback.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/support",
+    "description": "反馈/需求工单",
+    "fields": [
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "catalog",
+            "description": "所属分类",
+            "type": {
+                "name": "catalog",
+                "pkgPath": "/panel/infra",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "catalog",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "type",
+            "description": "类型 ('FEEDBACK' 或 'DEMAND')",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "type",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "title",
+            "description": "标题",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "title",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "content",
+            "description": "详细内容",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "content",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "status",
+            "description": "当前处理状态",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "privacy",
+            "description": "可见性 ('PUBLIC' 或 'PRIVATE')",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "privacy",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "attachments",
+            "description": "附件文件路径",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": {
+                    "name": "string",
+                    "pkgPath": "",
+                    "description": "",
+                    "isPtr": false,
+                    "elemType": null
+                }
+            },
+            "spec": {
+                "fieldName": "attachments",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "submitter",
+            "description": "提交人",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "submitter",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "创建时间",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "namespace",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+            "stageInfo": {
+                "functions": {
+                    "insert": {
+                        "eventID": "/todos/sync/",
+                        "name": "同步反馈工单处理待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "statusField": "status",
+                            "namespaceField": "namespace",
+                            "pendingStatuses": [
+                                "WAITING",
+                                "PROCESSING"
+                            ],
+                            "doneStatuses": [
+                                "RESOLVED",
+                                "CLOSED"
+                            ],
+                            "titleTemplate": "需求与反馈处理",
+                            "contentTemplate": "待处理反馈：{title}",
+                            "route": "/panel/support/feedback/message?id={id}",
+                            "sourceAction": "feedback-ticket-handle",
+                            "assigneeRole": "support.feedback.handler"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "update": {
+                        "eventID": "/todos/sync/",
+                        "name": "同步反馈工单处理待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "statusField": "status",
+                            "namespaceField": "namespace",
+                            "pendingStatuses": [
+                                "WAITING",
+                                "PROCESSING"
+                            ],
+                            "doneStatuses": [
+                                "RESOLVED",
+                                "CLOSED"
+                            ],
+                            "titleTemplate": "需求与反馈处理",
+                            "contentTemplate": "待处理反馈：{title}",
+                            "route": "/panel/support/feedback/message?id={id}",
+                            "sourceAction": "feedback-ticket-handle",
+                            "assigneeRole": "support.feedback.handler"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/todos/sync/",
+                        "name": "关闭反馈工单处理待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "namespaceField": "namespace",
+                            "sourceAction": "feedback-ticket-handle",
+                            "closeStatus": "canceled"
+                        },
+                        "checkType": "postCheck"
+                    }
+                }
+            }
+        },
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "input": {
+                        "name": "反馈工单",
+                        "unit": "条",
+                        "owner": "/panel/support/feedback",
+                        "trigger": "/panel/support/feedback/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                },
+                "functions": {
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/support/feedback",
+                            "trigger": "/panel/support/feedback/:id",
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/support/feedback",
+                            "trigger": "/panel/support/feedback/:id",
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    }
+                },
+                "teardown": {
+                    "eventID": "/totalizator/unregister/",
+                    "input": {
+                        "name": "反馈工单",
+                        "unit": "条",
+                        "owner": "/panel/support/feedback",
+                        "trigger": "/panel/support/feedback/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                }
+            }
+        }
+    ]
+}

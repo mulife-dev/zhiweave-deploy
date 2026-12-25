@@ -1,0 +1,32 @@
+{
+    "index": 0,
+    "name": "instance",
+    "pkgPath": "/panel/database",
+    "overwrite": true,
+    "namespace": [
+        {
+            "name": "panel",
+            "values": [
+                {
+                    "id": 1,
+                    "name": "postgres",
+                    "catalog": "inner",
+                    "engine": "postgresql",
+                    "engineVersion": "17.7",
+                    "address": "postgres:5432",
+                    "administrator": "",
+                    "credentialRef": "platform/database-instance/postgres",
+                    "password": "",
+                    "description": "系统内置数据库实例",
+                    "cpuMillis": 2000,
+                    "memoryBytes": 4294967296,
+                    "databaseLimit": 100,
+                    "allocatedDatabaseCount": 0,
+                    "status": "active",
+                    "healthStatus": "unknown",
+                    "resourceVersion": 1
+                }
+            ]
+        }
+    ]
+}

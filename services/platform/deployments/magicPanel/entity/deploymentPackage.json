@@ -1,0 +1,31 @@
+{
+  "id": 0,
+  "name": "deploymentPackage",
+  "showName": "应用包",
+  "icon": "/static/files/share/panel/application.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/application",
+  "description": "独立运行时应用上传包的合法性校验记录",
+  "fields": [
+    {"name":"icon","description":"独立应用图标快照","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"icon","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"id","description":"","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"valueDeclare":"snowflake","viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationUuid","description":"稳定应用 UUID","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationUuid","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationName","description":"应用名称","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationName","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"releaseVersion","description":"Release 版本","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"releaseVersion","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"packageDigest","description":"原始包摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"packageDigest","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"releaseDigest","description":"Release 摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"releaseDigest","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"imageDigest","description":"镜像摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"imageDigest","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"authorizationCatalogDigest","description":"授权目录摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"authorizationCatalogDigest","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"orchestrationDigest","description":"Namespace 无关编排摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"orchestrationDigest","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"fileRef","description":"受控上传引用","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"fileRef","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"preflightStatus","description":"预检状态","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"preflightStatus","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":"validating"}},
+    {"name":"preflightReport","description":"受控预检摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"preflightReport","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"uploadedBy","description":"上传账号 SubjectRef","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"uploadedBy","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"uploadTime","description":"上传时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"uploadTime","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"namespace","description":"所属命名空间","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"createTime","description":"创建时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"createTime","primaryKey":false,"viewDeclare":["detail"],"constraint":"ro","defaultValue":"$referenceExtData.currentTimeStamp()"}},
+    {"name":"updateTime","description":"更新时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"updateTime","primaryKey":false,"viewDeclare":["detail"],"defaultValue":"$referenceExtData.currentTimeStamp()"}}
+  ],
+  "blockInfo": []
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "magic.application/v1",
+  "applicationRef": {"uuid": "89d45e11c5fc4e8897a9340c2f3de975", "name": "magicGateway"},
+  "releaseRef": {"application": "magicGateway", "version": "0.0.1"},
+  "runtime": {
+    "instance": {"id": "platform-gateway", "incarnation": "initial-gateway"},
+    "application": {"pkgPrefix": "gateway", "icon": "/static/files/share/panel/icon.svg", "catalog": "inner", "description": "Platform service gateway", "storageRequired": false},
+    "listeners": [{"key": "http", "protocol": "http", "port": 8080, "readyPath": "/health/ready"}],
+    "configuration": {
+      "http": {"source": {"trustedProxyCIDRs": "", "trustedProxyHosts": "traefik,magicpanel,magicgateway"}},
+      "endpointName": "magicGateway",
+      "oauth": {"issuer": "https://panel.local.vpc", "resourceAudience": "api://magicrunner"},
+      "gateway": {
+        "entityChangeCallbackUrl": "http://magicgateway:8080/api/v1/internal/base/entity-change",
+        "entityChangeCallbackTokenFile": "/var/app/secret/runtime-instance/entity-change-callback-token"
+      }
+    }
+  }
+}

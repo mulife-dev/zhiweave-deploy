@@ -1,0 +1,116 @@
+{
+  "id": 0,
+  "name": "bootstrap",
+  "showName": "初始运行拓扑的不可变回执；不包含凭据或运行授权",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/runtime",
+  "description": "初始运行拓扑的不可变回执；不包含凭据或运行授权",
+  "fields": [
+    {
+      "name": "id",
+      "description": "id",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "platformNamespace",
+      "description": "platformNamespace",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "platformNamespace",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "manifestDigest",
+      "description": "manifestDigest",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "manifestDigest",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "manifest",
+      "description": "manifest",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "manifest",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createTime",
+      "description": "createTime",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createTime",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    }
+  ],
+  "blockInfo": []
+}

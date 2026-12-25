@@ -1,0 +1,14 @@
+{
+  "id": 0, "name": "brandingCoordination", "showName": "品牌写入协调围栏", "pkgPath": "/panel/presentation", "version": "0.0.1", "status": 2,
+  "description": "Panel 独立协调状态；不属于品牌展示资源",
+  "fields": [
+    {"name":"id","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"namespace","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"namespaceId","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespaceId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"revision","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"revision","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"activeRequestId","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"activeRequestId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"retired","type":{"name":"boolean","pkgPath":"","value":100,"isPtr":false,"elemType":null},"spec":{"fieldName":"retired","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}}
+  ],
+  "blockInfo": [], "indexes": [],
+  "uniqueConstraints": [{"name":"uq_branding_coordination_namespace","fields":["namespace"]}]
+}

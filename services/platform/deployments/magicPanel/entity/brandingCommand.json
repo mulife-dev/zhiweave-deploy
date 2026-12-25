@@ -1,0 +1,19 @@
+{
+  "id": 0, "name": "brandingCommand", "showName": "品牌操作与释放回执", "pkgPath": "/panel/presentation", "version": "0.0.1", "status": 2,
+  "description": "Panel 独立请求身份、冻结计划及恢复回执；完成记录不得提前清理",
+  "fields": [
+    {"name":"id","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"namespace","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"namespaceId","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespaceId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"requestId","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"requestId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"actor","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"actor","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"operation","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"operation","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"payloadDigest","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"payloadDigest","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=64"}},
+    {"name":"plan","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"plan","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32768"}},
+    {"name":"phase","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"phase","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"revision","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"revision","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"updateTime","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"updateTime","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}}
+  ],
+  "blockInfo": [], "indexes": [],
+  "uniqueConstraints": [{"name":"uq_branding_command_request","fields":["namespace","namespaceId","actor","requestId"]}]
+}

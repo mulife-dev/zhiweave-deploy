@@ -1,0 +1,1190 @@
+{
+  "apiVersion": "magic.authorization-catalog/v1",
+  "entries": [
+    {
+      "ownerModule": "/modules/kernel/runner",
+      "version": "0.0.1",
+      "bindings": [
+        {
+          "scope": "magicrunner.management.application-assignments.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-assignments/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-assignments"
+        },
+        {
+          "scope": "magicrunner.management.application-assignments.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-assignments/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-assignments"
+        },
+        {
+          "scope": "magicrunner.management.application-assignments.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-assignments/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-assignments"
+        },
+        {
+          "scope": "magicrunner.management.application-deployment-packages.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-deployment-packages/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-deployment-packages.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-deployment-packages/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-deployment-packages.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-deployment-packages/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-deployment-requests.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-deployment-requests/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-requests"
+        },
+        {
+          "scope": "magicrunner.management.application-deployment-requests.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-deployment-requests/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-requests"
+        },
+        {
+          "scope": "magicrunner.management.application-installations.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-installations/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-installations"
+        },
+        {
+          "scope": "magicrunner.management.application-installations.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-installations/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-installations"
+        },
+        {
+          "scope": "magicrunner.management.application-installations.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-installations/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-installations"
+        },
+        {
+          "scope": "magicrunner.management.application-model-packages.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-model-packages/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-model-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-model-packages.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-model-packages/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-model-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-model-packages.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-model-packages/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-model-packages"
+        },
+        {
+          "scope": "magicrunner.management.application-revisions.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-revisions/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-revisions"
+        },
+        {
+          "scope": "magicrunner.management.application-revisions.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/application-revisions/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-revisions"
+        },
+        {
+          "scope": "magicrunner.management.applications.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/applications/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "applications"
+        },
+        {
+          "scope": "magicrunner.management.applications.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/applications/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "applications"
+        },
+        {
+          "scope": "magicrunner.management.applications.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/applications/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "applications"
+        },
+        {
+          "scope": "magicrunner.management.catalogs.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/catalogs/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "catalogs"
+        },
+        {
+          "scope": "magicrunner.management.catalogs.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/catalogs/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "catalogs"
+        },
+        {
+          "scope": "magicrunner.management.catalogs.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/catalogs/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "catalogs"
+        },
+        {
+          "scope": "magicrunner.management.entities.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/entities/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "entities"
+        },
+        {
+          "scope": "magicrunner.management.entities.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/entities/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "entities"
+        },
+        {
+          "scope": "magicrunner.management.entities.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/entities/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "entities"
+        },
+        {
+          "scope": "magicrunner.management.publications.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/publications/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "publications"
+        },
+        {
+          "scope": "magicrunner.management.publications.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/publications/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "publications"
+        },
+        {
+          "scope": "magicrunner.management.publications.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/publications/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "publications"
+        },
+        {
+          "scope": "magicrunner.management.services.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/services/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "services"
+        },
+        {
+          "scope": "magicrunner.management.services.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/services/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "services"
+        },
+        {
+          "scope": "magicrunner.management.services.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/services/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "services"
+        },
+        {
+          "scope": "magicrunner.management.subscriptions.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/subscriptions/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "subscriptions"
+        },
+        {
+          "scope": "magicrunner.management.subscriptions.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/subscriptions/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "subscriptions"
+        },
+        {
+          "scope": "magicrunner.management.subscriptions.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/subscriptions/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "subscriptions"
+        },
+        {
+          "scope": "magicrunner.management.support.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/support/",
+          "privilegeValue": 8,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "support"
+        },
+        {
+          "scope": "magicrunner.management.support.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/support/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "support"
+        },
+        {
+          "scope": "magicrunner.management.support.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/support/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "support"
+        },
+        {
+          "scope": "magicrunner.operations.application-deployment-operations.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/application-deployment-operations/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-operations"
+        },
+        {
+          "scope": "magicrunner.operations.application-deployment-operations.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/application-deployment-operations/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-operations"
+        },
+        {
+          "scope": "magicrunner.operations.application-deployment-requests.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/application-deployment-requests/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-reviews"
+        },
+        {
+          "scope": "magicrunner.operations.application-deployment-requests.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/application-deployment-requests/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-deployment-reviews"
+        },
+        {
+          "scope": "magicrunner.operations.audit.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/audit/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "audit"
+        },
+        {
+          "scope": "magicrunner.operations.database-instances.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/database-instances/",
+          "privilegeValue": 8,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "database-instances"
+        },
+        {
+          "scope": "magicrunner.operations.database-instances.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/database-instances/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "database-instances"
+        },
+        {
+          "scope": "magicrunner.operations.database-instances.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/database-instances/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "database-instances"
+        },
+        {
+          "scope": "magicrunner.operations.log-retention.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/log-retention/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "log-retention"
+        },
+        {
+          "scope": "magicrunner.operations.log-retention.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/log-retention/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "log-retention"
+        },
+        {
+          "scope": "magicrunner.operations.namespace-branding.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/namespace-branding/",
+          "privilegeValue": 8,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespace-branding"
+        },
+        {
+          "scope": "magicrunner.operations.namespace-branding.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/namespace-branding/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespace-branding"
+        },
+        {
+          "scope": "magicrunner.operations.namespace-branding.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/namespace-branding/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespace-branding"
+        },
+        {
+          "scope": "magicrunner.operations.namespace-storage-placements.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/namespace-storage-placements/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespace-storage-placements"
+        },
+        {
+          "scope": "magicrunner.operations.namespace-storage-placements.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/namespace-storage-placements/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespace-storage-placements"
+        },
+        {
+          "scope": "magicrunner.operations.namespaces.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/namespace-onboardings/",
+          "privilegeValue": 8,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespaces"
+        },
+        {
+          "scope": "magicrunner.operations.namespaces.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/namespace-onboardings/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "namespaces"
+        },
+        {
+          "scope": "magicrunner.operations.runtime-execution.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/runtime-execution/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "service"
+          ],
+          "resourceKey": "runtime-execution"
+        },
+        {
+          "scope": "magicrunner.operations.runtime-placements.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/runtime-placements/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "runtime-placements"
+        },
+        {
+          "scope": "magicrunner.operations.runtime-placements.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/operations/runtime-placements/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "runtime-placements"
+        },
+        {
+          "scope": "magicrunner.operations.runtime.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/runtime/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "runtime"
+        },
+        {
+          "scope": "magicrunner.operations.session-policy.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/session-policy/",
+          "privilegeValue": 8,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "session-policy"
+        },
+        {
+          "scope": "magicrunner.operations.session-policy.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/session-policy/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "session-policy"
+        },
+        {
+          "scope": "magicrunner.operations.session-policy.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/session-policy/",
+          "privilegeValue": 2,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "session-policy"
+        },
+        {
+          "scope": "magicrunner.operations.storage-resources.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/storage-resources/",
+          "privilegeValue": 4,
+          "scene": "operations",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "storage-resources"
+        },
+        {
+          "scope": "magicrunner.usage.apps.data.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/apps/data/",
+          "privilegeValue": 8,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "application-data"
+        },
+        {
+          "scope": "magicrunner.usage.apps.data.execute",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/apps/actions/",
+          "privilegeValue": 1,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-actions"
+        },
+        {
+          "scope": "magicrunner.usage.apps.data.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/apps/data/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "application-data"
+        },
+        {
+          "scope": "magicrunner.usage.apps.data.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/apps/data/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "application-data"
+        },
+        {
+          "scope": "magicrunner.usage.apps.runtime.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/apps/runtime/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "application-runtime"
+        },
+        {
+          "scope": "magicrunner.usage.mcp.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/mcp/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "mcp"
+        },
+        {
+          "scope": "magicrunner.usage.mcp.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/mcp/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "mcp"
+        },
+        {
+          "scope": "magicrunner.usage.panel-profile.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/profile/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "panel-profile"
+        },
+        {
+          "scope": "magicrunner.usage.portal.applications.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/applications/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-applications"
+        },
+        {
+          "scope": "magicrunner.usage.portal.credentials.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/credentials/",
+          "privilegeValue": 8,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-credentials"
+        },
+        {
+          "scope": "magicrunner.usage.portal.credentials.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/credentials/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-credentials"
+        },
+        {
+          "scope": "magicrunner.usage.portal.credentials.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/credentials/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-credentials"
+        },
+        {
+          "scope": "magicrunner.usage.portal.feedback.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/feedback/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-feedback"
+        },
+        {
+          "scope": "magicrunner.usage.portal.feedback.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/feedback/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-feedback"
+        },
+        {
+          "scope": "magicrunner.usage.portal.notifications.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/notifications/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-notifications"
+        },
+        {
+          "scope": "magicrunner.usage.portal.notifications.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/notifications/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-notifications"
+        },
+        {
+          "scope": "magicrunner.usage.portal.profile.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/profile/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-profile"
+        },
+        {
+          "scope": "magicrunner.usage.portal.services.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/services/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-services"
+        },
+        {
+          "scope": "magicrunner.usage.portal.subscriptions.delete",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/subscriptions/",
+          "privilegeValue": 8,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-subscriptions"
+        },
+        {
+          "scope": "magicrunner.usage.portal.subscriptions.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/subscriptions/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-subscriptions"
+        },
+        {
+          "scope": "magicrunner.usage.portal.subscriptions.write",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/portal/subscriptions/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "portal-subscriptions"
+        },
+        {
+          "scope": "magicrunner.usage.system-context.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/system/context/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "self",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "system-context"
+        }
+      ]
+    }
+  ]
+}

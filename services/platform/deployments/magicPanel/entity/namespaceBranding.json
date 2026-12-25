@@ -1,0 +1,358 @@
+{
+  "id": 0,
+  "name": "namespaceBranding",
+  "showName": "Namespace 平台外观",
+  "icon": "/static/files/share/panel/support.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/presentation",
+  "description": "Namespace 级平台名称、主题及通用品牌内容的显式覆盖",
+  "fields": [
+    {
+      "name": "id",
+      "description": "稳定标识",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "auto",
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "namespace",
+      "description": "所属 Namespace",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "namespace",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "platformName",
+      "description": "平台完整名称，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "platformName",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "platformShortName",
+      "description": "平台简称，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "platformShortName",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "loginTitle",
+      "description": "登录标题，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "loginTitle",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "loginSubtitle",
+      "description": "登录副标题，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "loginSubtitle",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "footerText",
+      "description": "页脚版权信息，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "footerText",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "primaryColor",
+      "description": "十六进制主题色，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "primaryColor",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "logoAltText",
+      "description": "品牌图标无障碍文本，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "logoAltText",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "backgroundPosition",
+      "description": "通用背景素材定位，空值表示继承",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "backgroundPosition",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "backgroundOverlayOpacity",
+      "description": "背景遮罩透明度 0-80，null 表示继承",
+      "type": {
+        "name": "int",
+        "pkgPath": "",
+        "description": "",
+        "value": 104,
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "backgroundOverlayOpacity",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "sloganMode",
+      "description": "通用 Slogan 素材模式：inherit、hidden 或 custom",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "sloganMode",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "sloganAltText",
+      "description": "自定义 Slogan 素材的无障碍替代文本",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "sloganAltText",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "brandingFeatureMode",
+      "description": "通用品牌能力素材模式：inherit、hidden 或 custom",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "brandingFeatureMode",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "brandingFeatureAltText",
+      "description": "自定义品牌能力素材的无障碍替代文本",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "brandingFeatureAltText",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resourceVersion",
+      "description": "乐观并发版本",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resourceVersion",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": 1
+      }
+    },
+    {
+      "name": "updatedBy",
+      "description": "最近更新账号 SubjectRef",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createTime",
+      "description": "创建时间",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createTime",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "constraint": "ro",
+        "defaultValue": "$referenceExtData.currentTimeStamp()"
+      }
+    },
+    {
+      "name": "updateTime",
+      "description": "更新时间",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updateTime",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": "$referenceExtData.currentTimeStamp()"
+      }
+    }
+  ],
+  "blockInfo": [],
+  "uniqueConstraints": [{"name":"uq_branding_namespace","fields":["namespace"]}]
+}

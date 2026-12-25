@@ -1,0 +1,14 @@
+{
+  "apiVersion": "magic.ingress/v1",
+  "applicationRef": {"uuid": "5b915b5f2c8349c4ae3d2a25eb04d79a", "name": "magicPanel"},
+  "ingresses": [{
+    "key": "public",
+    "visibility": "external",
+    "protocol": "http",
+    "hostnames": ["panel.local.vpc"],
+    "pathPrefix": "/api/v1/",
+    "target": {"listenerRef": "http"},
+    "pathHandling": "preserve",
+    "transportSecurity": "required"
+  }]
+}

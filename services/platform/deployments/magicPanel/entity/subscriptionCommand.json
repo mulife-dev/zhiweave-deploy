@@ -1,0 +1,350 @@
+{
+  "id": 0,
+  "name": "subscriptionCommand",
+  "showName": "subscriptionCommand",
+  "pkgPath": "/panel/hub",
+  "version": "0.0.1",
+  "status": 2,
+  "description": "Panel-owned subscription coordination; not a service business resource",
+  "fields": [
+    {
+      "name": "recoveryPlan",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "recoveryPlan",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": ""
+      }
+    },
+    {
+      "name": "id",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=32"
+      }
+    },
+    {
+      "name": "namespace",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "namespace",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=255"
+      }
+    },
+    {
+      "name": "serviceId",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "serviceId",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "hostBy",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "hostBy",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=32"
+      }
+    },
+    {
+      "name": "requestId",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "requestId",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=32"
+      }
+    },
+    {
+      "name": "operation",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "operation",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=64"
+      }
+    },
+    {
+      "name": "actor",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actor",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=255"
+      }
+    },
+    {
+      "name": "payloadDigest",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "payloadDigest",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=64"
+      }
+    },
+    {
+      "name": "phase",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "phase",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=32"
+      }
+    },
+    {
+      "name": "revision",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "revision",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "subscriptionId",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "subscriptionId",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "errorCode",
+      "description": "",
+      "type": {
+        "name": "int",
+        "pkgPath": "",
+        "description": "",
+        "value": 104,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "errorCode",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updateTime",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updateTime",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "externalName",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "externalName",
+        "primaryKey": false,
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "defaultValue": null,
+        "constraint": "max=255"
+      }
+    }
+  ],
+  "blockInfo": [],
+  "indexes": [],
+  "uniqueConstraints": [
+    {
+      "name": "uq_subscription_command_request",
+      "fields": [
+        "namespace",
+        "serviceId",
+        "hostBy",
+        "actor",
+        "requestId"
+      ]
+    }
+  ]
+}

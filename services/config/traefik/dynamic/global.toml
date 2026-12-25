@@ -1,0 +1,28 @@
+[http.middlewares.https-redirect.redirectScheme]
+  scheme = "https"
+[http.middlewares.content-compress.compress]
+  excludedContentTypes = ["text/event-stream", "application/grpc"]
+  minResponseBodyBytes = 1024
+
+[http.services]
+  [http.services.noop.LoadBalancer]
+     [[http.services.noop.LoadBalancer.servers]]
+        url = ""
+
+[http.routers]
+  # Namespace availability precedes the HTTP -> HTTPS redirect. The APM
+  # authority is a separate technical entry, not a tenant-facing route.
+  [http.routers.tenant-https-redirect]
+    entryPoints = ["http"]
+    rule = "HostRegexp(`{tenant:[a-z0-9-]+}.local.vpc`) && !Host(`apm.local.vpc`)"
+    # Native HTTP routes keep their protocol and run their own tenant gate.
+    priority = 2
+    middlewares = ["tenant-availability@file", "https-redirect"]
+    service = "noop"
+
+  [http.routers.https-redirect]
+    entryPoints = ["http"]
+    rule = "HostRegexp(`{any:.*}`)"
+    priority = 1
+    middlewares = ["https-redirect"]
+    service = "noop"

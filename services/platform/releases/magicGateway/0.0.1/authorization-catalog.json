@@ -1,0 +1,54 @@
+{
+  "apiVersion": "magic.authorization-catalog/v1",
+  "entries": [
+    {
+      "ownerModule": "/modules/kernel/runner",
+      "version": "0.0.1",
+      "bindings": [
+        {
+          "scope": "magicrunner.management.services.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/panel/services/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "services"
+        },
+        {
+          "scope": "magicrunner.operations.mqtt-auth.execute",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/internal/mqtt/auth",
+          "privilegeValue": 1,
+          "scene": "operations",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "service"
+          ],
+          "resourceKey": "mqtt-auth"
+        },
+        {
+          "scope": "magicrunner.usage.gateway.read",
+          "audience": "api://magicrunner",
+          "privilegeModule": "/modules/kernel/runner",
+          "privilegePath": "/gateway/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human",
+            "service"
+          ],
+          "resourceKey": "service-invocation"
+        }
+      ]
+    }
+  ]
+}

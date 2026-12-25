@@ -1,0 +1,102 @@
+services:
+  node-exporter:
+    image: 'docker.io/prom/node-exporter:v1.10.2'
+    container_name: 'node-exporter'
+    networks:
+      - mulife-vip
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    command:
+      - '--path.rootfs=/host'
+      - '--collector.processes'
+    volumes:
+      - /:/host:ro,rslave
+  cadvisor:
+    image: 'docker.io/muidea/cadvisor:0.55.1'
+    container_name: 'cadvisor'
+    command: ["--url_base_prefix=/cadvisor"]
+    networks:
+      - mulife-vip
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    environment:
+      CADVISOR_HEALTHCHECK_URL: http://localhost:8080/cadvisor/healthz
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    devices:
+      - /dev/kmsg:/dev/kmsg
+
+  postgres-exporter:
+    image: 'docker.io/muidea/postgres-exporter:v0.18.1'
+    container_name: 'postgres-exporter'
+    networks:
+      - mulife-vip
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    environment:
+      DATA_SOURCE_URI: "postgres:5432/postgres?sslmode=disable"
+      DATA_SOURCE_USER: ${POSTGRES_ROOT}
+      DATA_SOURCE_PASS: $POSTGRES_ROOT_PASSWORD
+
+  prometheus:
+    image: 'docker.io/prom/prometheus:v2.38.0'
+    container_name: 'prometheus'
+    user: "${DEPLOYMENT_UID}:${DEPLOYMENT_GID}"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.external-url=/prometheus/"
+    networks:
+      - mulife-vip
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    volumes:
+      - ${CONFIG_PATH}/prometheus:/etc/prometheus:ro
+      - ${DATA_PATH}/prometheus:/prometheus
+
+  grafana:
+    image: 'docker.io/grafana/grafana:12.3'
+    container_name: 'grafana'
+    user: "${DEPLOYMENT_UID}:${DEPLOYMENT_GID}"
+    networks:
+      - mulife-vip
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    environment:
+      GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+      GF_SERVER_ROOT_URL: https://apm.${DOMAIN_NAME}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: true
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ${DATA_PATH}/grafana:/var/lib/grafana
+      - ${CONFIG_PATH}/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ${CONFIG_PATH}/grafana/dashboards:/etc/grafana/dashboards:ro
+
+networks:
+  mulife-vip:
+    name: ${SERVICES_NETWORK}
+    external: true

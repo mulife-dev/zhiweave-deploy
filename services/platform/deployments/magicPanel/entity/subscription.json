@@ -1,0 +1,443 @@
+{
+    "id": 0,
+    "name": "subscription",
+    "showName": "服务订阅",
+    "icon": "/static/files/share/panel/service.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/hub",
+    "description": "服务订阅",
+    "fields": [
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "subscriber",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "subscriber",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "service",
+            "description": "",
+            "type": {
+                "name": "service",
+                "pkgPath": "/panel/hub",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "service",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "status",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "approvedBy",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "approvedBy",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "approvedTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "approvedTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "startTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "startTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "expireTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "expireTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "leaseTerm",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "leaseTerm",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "hostBy",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "hostBy",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "credentialState",
+            "description": "订阅派生凭证的非敏感生命周期投影，不包含客户端密钥",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "credentialState",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": "[]"
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "namespace",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "input": {
+                        "name": "服务订阅",
+                        "unit": "次",
+                        "owner": "/panel/hub/subscription",
+                        "trigger": "/panel/hub/subscription/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                },
+                "functions": {
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/hub/subscription",
+                            "trigger": "/panel/hub/subscription/:id",
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/hub/subscription",
+                            "trigger": "/panel/hub/subscription/:id",
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    }
+                },
+                "teardown": {
+                    "eventID": "/totalizator/unregister/",
+                    "input": {
+                        "name": "服务订阅",
+                        "unit": "次",
+                        "owner": "/panel/hub/subscription",
+                        "trigger": "/panel/hub/subscription/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                }
+            }
+        },
+        {
+            "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+            "stageInfo": {
+                "functions": {
+                    "insert": {
+                        "eventID": "/todos/sync/",
+                        "name": "同步服务订阅审核待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "statusField": "status",
+                            "namespaceField": "namespace",
+                            "pendingStatus": "5",
+                            "doneStatuses": [
+                                "2"
+                            ],
+                            "titleTemplate": "服务订阅审核",
+                            "contentTemplate": "订阅待审核：{id}",
+                            "route": "/panel/hub/subscription/",
+                            "sourceAction": "service-subscription-approval",
+                            "assigneeRole": "service.subscription.reviewer"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "update": {
+                        "eventID": "/todos/sync/",
+                        "name": "同步服务订阅审核待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "statusField": "status",
+                            "namespaceField": "namespace",
+                            "pendingStatus": "5",
+                            "doneStatuses": [
+                                "2"
+                            ],
+                            "titleTemplate": "服务订阅审核",
+                            "contentTemplate": "订阅待审核：{id}",
+                            "route": "/panel/hub/subscription/",
+                            "sourceAction": "service-subscription-approval",
+                            "assigneeRole": "service.subscription.reviewer"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/todos/sync/",
+                        "name": "关闭服务订阅审核待办",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue",
+                            "sourceIDField": "id",
+                            "namespaceField": "namespace",
+                            "sourceAction": "service-subscription-approval",
+                            "closeStatus": "canceled"
+                        },
+                        "checkType": "postCheck"
+                    }
+                }
+            }
+        },
+        {
+            "id": "09138b378904438fb8f97831fdfae761",
+            "stageInfo": {
+                "functions": {
+                    "insert": {
+                        "eventID": "/operation/logs",
+                        "operationName": "新建",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/operation/logs",
+                        "operationName": "删除",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "update": {
+                        "eventID": "/operation/logs",
+                        "operationName": "更新",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    }
+                }
+            }
+        }
+    ]
+}

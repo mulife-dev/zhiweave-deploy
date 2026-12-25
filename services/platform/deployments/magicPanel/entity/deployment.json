@@ -1,0 +1,24 @@
+{
+  "id": 0,
+  "name": "deployment",
+  "showName": "应用部署",
+  "icon": "/static/files/share/panel/application.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/application",
+  "description": "Namespace 内独立应用实例的当前安装聚合",
+  "fields": [
+    {"name":"id","description":"namespace + instanceKey 元组的 32 位稳定摘要键","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"namespace","description":"所属 Namespace","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationUuid","description":"稳定应用 UUID","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationUuid","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationKey","description":"稳定应用键","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationKey","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"currentInstallationId","description":"当前安装事实 ID","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"currentInstallationId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"status","description":"当前安装状态投影","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"status","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":"pending"}},
+    {"name":"version","description":"部署实例版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"version","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":1}},
+    {"name":"createTime","description":"创建时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"createTime","primaryKey":false,"viewDeclare":["detail"],"constraint":"ro","defaultValue":"$referenceExtData.currentTimeStamp()"}},
+    {"name":"updateTime","description":"更新时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"updateTime","primaryKey":false,"viewDeclare":["detail"],"defaultValue":"$referenceExtData.currentTimeStamp()"}},
+    {"name":"instanceKey","description":"租户内唯一且不可变的应用实例标识","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"instanceKey","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"instanceName","description":"应用实例显示名称","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"instanceName","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}}
+  ],
+  "blockInfo": []
+}

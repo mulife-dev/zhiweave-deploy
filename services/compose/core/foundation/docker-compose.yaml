@@ -1,0 +1,149 @@
+services:
+  postgres:
+    image: docker.io/postgres:17.7-alpine3.22
+    container_name: postgres
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - work_mem=8MB
+      - -c
+      - max_connections=300
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - random_page_cost=1.1
+    environment:
+      MALLOC_ARENA_MAX: 1
+      POSTGRES_USER: ${POSTGRES_ROOT}
+      POSTGRES_PASSWORD: ${POSTGRES_ROOT_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${DATA_PATH}/postgres:/var/lib/postgresql/data
+    networks: [mulife-vip]
+    # Internal-only on mulife-vip (postgres:5432); do not publish foundation database to host.
+
+  magicbase:
+    image: docker.io/muidea/magicbase:master
+    container_name: magicbase
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${FOUNDATION_CONFIG_PATH}/base/:/var/app/config/:ro
+      - ${WORKSPACE_ROOT_PATH}/services/data/system-settings/:/var/app/system-settings/:ro
+      # Stable instance state: preserve exclusions across container/incarnation changes.
+      - ${WORKSPACE_ROOT_PATH}/services/data/base-runtime:/var/app/data/runtime-execution:rw
+      - ${SECRET_PATH}/cas/private-storage-access-key:/var/app/secret/cas/private-storage-access-key:ro
+      - ${SECRET_PATH}/runtime/security/5b915b5f2c8349c4ae3d2a25eb04d79a/bff-private-storage:/var/app/secret/runtime/security/5b915b5f2c8349c4ae3d2a25eb04d79a/bff-private-storage:ro
+      # The Panel keeps the deployment master; the fixed Base receives only
+      # the startup-scoped derived proof written by runtime-instance.sh.
+      - ${SECRET_PATH}/runtime/instances/platform-base/initial-base/runtime-receipt-key:/var/app/secret/runtime-receipt-key:ro
+      # Precreated Base startup/initialization directory; no CAS agent credential.
+      # Never mount all instance/Panel credentials or an absent file into Base.
+      - ${SECRET_PATH}/runtime/instances/platform-base/initial-base:/var/app/secret/runtime-instance:ro
+    environment:
+      TRACE_SQL: "false"
+      MAGICENGINE_ENV: "production"
+      MAGICENGINE_ELAPSE: "1"
+      GOMEMLIMIT: "384MiB"
+    networks: [mulife-vip]
+    depends_on: [postgres]
+
+  magiccas:
+    image: docker.io/muidea/magiccas:master
+    container_name: magiccas
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    # The service and bootstrap share an owner-only durable audit directory.
+    user: "${DEPLOYMENT_UID}:${DEPLOYMENT_GID}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${FOUNDATION_CONFIG_PATH}/cas/:/var/app/config/:ro
+      - ${WORKSPACE_ROOT_PATH}/services/data/system-settings/:/var/app/system-settings/:ro
+      - ${DATA_PATH}/cas/:/var/app/data/
+      - ${TEMP_PATH}/cas/:/var/app/temp/
+      - ${LOG_PATH}/cas:/var/app/log/
+      - ${SECRET_PATH}/cas:/var/app/secret/cas:ro
+    environment:
+      NODE_ID: "1"
+      DEFAULT_NAMESPACE: ${DEFAULT_NAMESPACE}
+      MAGICENGINE_ENV: "production"
+      MAGICENGINE_ELAPSE: "1"
+      GOMEMLIMIT: "256MiB"
+    networks: [mulife-vip]
+    depends_on: [magicbase]
+
+  magiccas-bootstrap:
+    image: docker.io/muidea/magiccas:master
+    profiles: [bootstrap]
+    command: [bootstrap]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    # The bootstrap authority is a short-lived runtime secret. Write it as the
+    # deployment owner so the installer can consume and remove it afterwards.
+    user: "${DEPLOYMENT_UID}:${DEPLOYMENT_GID}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${FOUNDATION_CONFIG_PATH}/cas/:/var/app/config/:ro
+      - ${DATA_PATH}/cas/:/var/app/data/
+      - ${TEMP_PATH}/cas/:/var/app/temp/
+      - ${LOG_PATH}/cas:/var/app/log/
+      - ${SECRET_PATH}/cas:/var/app/secret/cas:ro
+      - ${SECRET_PATH}/runtime:/var/app/secret/runtime
+    environment:
+      NODE_ID: "2"
+      DEFAULT_NAMESPACE: ${DEFAULT_NAMESPACE}
+      DEPLOYMENT_PLAN_DIGEST: ${DEPLOYMENT_PLAN_DIGEST:-}
+    networks: [mulife-vip]
+
+  magicinstaller:
+    image: docker.io/muidea/magicinstaller:master
+    profiles: [installer]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    # Compose/runtime artifacts belong to the deployment owner, not to the
+    # container's default root user. Docker socket access is granted through
+    # its host group only for this installer container.
+    user: "${DEPLOYMENT_UID}:${DEPLOYMENT_GID}"
+    group_add:
+      - "${DOCKER_GID}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${WORKSPACE_ROOT_PATH}:${WORKSPACE_ROOT_PATH}
+      - ${SECRET_PATH}/runtime:/var/app/secret/runtime
+    environment:
+      WORKSPACE_ROOT_PATH: ${WORKSPACE_ROOT_PATH}
+      INSTALLER_AUTHORITY_FILE: /var/app/secret/runtime/installer/authority.json
+      APPLICATION_RUNTIME_ROOT_PATH: ${WORKSPACE_ROOT_PATH}/services/runtime/core
+      APPLICATION_COMPOSE_ENV_FILE: ${WORKSPACE_ROOT_PATH}/services/runtime/core/.env
+    networks: [mulife-vip]
+
+networks:
+  mulife-vip:
+    name: ${SERVICES_NETWORK}
+    external: true

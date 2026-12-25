@@ -1,0 +1,10 @@
+{
+  "apiVersion": "magic.release/v1",
+  "applicationRef": {
+    "uuid": "89d45e11c5fc4e8897a9340c2f3de975",
+    "name": "magicGateway"
+  },
+  "version": "0.0.1",
+  "imageDigest": "sha256:4d37c24cff8cc55fe791dd91203ab80704eef6b8b62d18d387fb1bba27bd3a39",
+  "authorizationCatalogDigest": "1f046a69cb8203e0cbbdc7c54e0ba5d9ea9158e21c06436433bb0008d8cecf73"
+}

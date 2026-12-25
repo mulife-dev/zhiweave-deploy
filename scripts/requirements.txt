@@ -1,0 +1,2 @@
+# Python 3.11+ includes tomllib; older deployment hosts use its TOML 1.0 backport.
+tomli==2.2.1; python_version < "3.11"

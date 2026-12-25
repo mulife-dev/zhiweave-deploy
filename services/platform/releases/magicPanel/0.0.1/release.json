@@ -1,0 +1,10 @@
+{
+  "apiVersion": "magic.release/v1",
+  "applicationRef": {
+    "uuid": "5b915b5f2c8349c4ae3d2a25eb04d79a",
+    "name": "magicPanel"
+  },
+  "version": "0.0.1",
+  "imageDigest": "sha256:7da6e844794131fa960fa563b633c4a6fd73710d89fb277ce5daed71aebb9ddc",
+  "authorizationCatalogDigest": "0e73849206e64dd3cda725f9b62810e6c55e7924b92d5a749336b74b5d878096"
+}

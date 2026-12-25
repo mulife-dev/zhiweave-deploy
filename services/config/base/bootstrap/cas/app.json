@@ -1,0 +1,17 @@
+{
+  "uuid": "9baf0ead34614e7494b0d1ed9e81bff8",
+  "name": "magicCas",
+  "catalog": "inner",
+  "domain": "mulife.vip",
+  "description": "inner application",
+  "artifact": "magicCas@v1.3.0",
+  "storageRequired": true,
+  "database": {
+    "dbServer": "postgres:5432",
+    "dbName": "magicplatform_db",
+    "schemaName": "cas",
+    "username": "",
+    "password": "",
+    "maxConnNum": 80
+  }
+}

@@ -1,0 +1,45 @@
+[http.routers]
+# Grafana 路由
+[http.routers.apm-grafana]
+entryPoints = ["https"]
+rule = "Host(`apm.local.vpc`) && PathPrefix(`/grafana/`)"
+service = "grafana"
+
+# Prometheus 路由
+[http.routers.apm-prometheus]
+entryPoints = ["https"]
+rule = "Host(`apm.local.vpc`) && PathPrefix(`/prometheus/`)"
+service = "prometheus"
+
+# cAdvisor 路由
+[http.routers.apm-cadvisor]
+entryPoints = ["https"]
+rule = "Host(`apm.local.vpc`) && PathPrefix(`/cadvisor/`)"
+service = "cadvisor"
+
+# Node Exporter 路由
+[http.routers.apm-node-exporter]
+entryPoints = ["https"]
+rule = "Host(`apm.local.vpc`) && PathPrefix(`/node-exporter/`)"
+service = "node-exporter"
+
+[http.services]
+# Grafana 服务
+[http.services.grafana.loadBalancer]
+[[http.services.grafana.loadBalancer.servers]]
+url = "http://grafana:3000/"
+
+# Prometheus 服务
+[http.services.prometheus.loadBalancer]
+[[http.services.prometheus.loadBalancer.servers]]
+url = "http://prometheus:9090/"
+
+# cAdvisor 服务
+[http.services.cadvisor.loadBalancer]
+[[http.services.cadvisor.loadBalancer.servers]]
+url = "http://cadvisor:8080/"
+
+# Node Exporter 服务
+[http.services.node-exporter.loadBalancer]
+[[http.services.node-exporter.loadBalancer.servers]]
+url = "http://node-exporter:9100/"

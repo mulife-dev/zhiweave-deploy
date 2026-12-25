@@ -1,0 +1,609 @@
+{
+    "id": 0,
+    "name": "instance",
+    "showName": "数据库实例",
+    "icon": "",
+    "pkgPath": "/panel/database",
+    "description": "数据库实例资源",
+    "fields": [
+        {
+            "name": "id",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "name",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "name",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "catalog",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "catalog",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "engine",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "engine",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "engineVersion",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "engineVersion",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "address",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "address",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "administrator",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "administrator",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "credentialRef",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "credentialRef",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "password",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "password",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "wo",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "description",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "description",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "cpuMillis",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "cpuMillis",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "memoryBytes",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "memoryBytes",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "databaseLimit",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "databaseLimit",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "allocatedDatabaseCount",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "allocatedDatabaseCount",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "status",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "healthStatus",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "healthStatus",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "resourceVersion",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "resourceVersion",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "updateTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "name": "",
+                    "operationName": "",
+                    "input": {
+                        "name": "数据库实例",
+                        "namespace": "*",
+                        "owner": "/panel/database/instance",
+                        "period": [
+                            1
+                        ],
+                        "trigger": "/panel/database/instance/:id",
+                        "unit": "个"
+                    },
+                    "output": null,
+                    "checkType": "postCheck",
+                    "bindField": "",
+                    "bindScript": null
+                },
+                "functions": {
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "name": "",
+                        "operationName": "",
+                        "input": {
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace",
+                            "owner": "/panel/database/instance",
+                            "trigger": "/panel/database/instance/:id"
+                        },
+                        "output": null,
+                        "checkType": "postCheck",
+                        "bindField": "",
+                        "bindScript": null
+                    },
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "name": "",
+                        "operationName": "",
+                        "input": {
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace",
+                            "owner": "/panel/database/instance",
+                            "trigger": "/panel/database/instance/:id"
+                        },
+                        "output": null,
+                        "checkType": "postCheck",
+                        "bindField": "",
+                        "bindScript": null
+                    }
+                },
+                "teardown": {
+                    "eventID": "/totalizator/unregister/",
+                    "name": "",
+                    "operationName": "",
+                    "input": {
+                        "name": "数据库实例",
+                        "namespace": "*",
+                        "owner": "/panel/database/instance",
+                        "period": [
+                            1
+                        ],
+                        "trigger": "/panel/database/instance/:id",
+                        "unit": "个"
+                    },
+                    "output": null,
+                    "checkType": "postCheck",
+                    "bindField": "",
+                    "bindScript": null
+                }
+            }
+        },
+        {
+            "id": "322ee39f8a7c4f90bd3e8f6e243d2821",
+            "stageInfo": {
+                "startup": null,
+                "functions": {
+                    "filter": {
+                        "eventID": "/value/mask/",
+                        "name": "",
+                        "operationName": "",
+                        "input": {
+                            "maskValue": "******"
+                        },
+                        "output": {},
+                        "checkType": "postCheck",
+                        "bindField": "password",
+                        "bindScript": null
+                    },
+                    "query": {
+                        "eventID": "/value/mask/",
+                        "name": "",
+                        "operationName": "",
+                        "input": {
+                            "maskValue": "******"
+                        },
+                        "output": {},
+                        "checkType": "postCheck",
+                        "bindField": "password",
+                        "bindScript": null
+                    }
+                },
+                "teardown": null
+            }
+        },
+        {
+            "id": "09138b378904438fb8f97831fdfae761",
+            "stageInfo": {
+                "startup": null,
+                "functions": {
+                    "delete": {
+                        "eventID": "/operation/logs",
+                        "name": "",
+                        "operationName": "删除",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "output": null,
+                        "checkType": "postCheck",
+                        "bindField": "",
+                        "bindScript": null
+                    },
+                    "insert": {
+                        "eventID": "/operation/logs",
+                        "name": "",
+                        "operationName": "新建",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "output": null,
+                        "checkType": "postCheck",
+                        "bindField": "",
+                        "bindScript": null
+                    },
+                    "update": {
+                        "eventID": "/operation/logs",
+                        "name": "",
+                        "operationName": "更新",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "output": null,
+                        "checkType": "postCheck",
+                        "bindField": "",
+                        "bindScript": null
+                    }
+                },
+                "teardown": null
+            }
+        }
+    ],
+    "serviceExpose": null,
+    "version": "0.0.1",
+    "status": 2,
+    "uniqueConstraints": [
+        {
+            "name": "uq_database_instance_engine_address",
+            "fields": [
+                "engine",
+                "address"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+  "apiVersion": "magic.image/v1",
+  "reference": "docker.io/muidea/magicfile",
+  "tag": "master",
+  "digest": "sha256:c251b876cb2a9ef559c4d7b376baf979b568dfc50f4b9573a9dbb1c73cee88c3"
+}

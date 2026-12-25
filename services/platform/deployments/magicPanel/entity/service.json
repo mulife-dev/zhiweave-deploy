@@ -1,0 +1,410 @@
+{
+    "id": 0,
+    "name": "service",
+    "showName": "服务项",
+    "icon": "/static/files/share/panel/service.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/hub",
+    "description": "服务项定义",
+    "fields": [
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "snowflake",
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "key",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "key",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "name",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "name",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "showName",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "showName",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "description",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "description",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "icon",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "icon",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "address",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "address",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "options",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "options",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "catalog",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "catalog",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "providerType",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "providerType",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": "platform"
+            }
+        },
+        {
+            "name": "providerKey",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "providerKey",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": ""
+            }
+        },
+        {
+            "name": "status",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "value": 104,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": 1
+            }
+        },
+        {
+            "name": "accessMode",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "accessMode",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": "gateway"
+            }
+        },
+        {
+            "name": "namespace",
+            "description": "所属命名空间",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "ownerNamespace",
+            "description": "服务所有者命名空间",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "value": 113,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "ownerNamespace",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"]
+            }
+        },
+        {
+            "name": "sourceId",
+            "description": "跨命名空间服务投影对应的源服务ID；所有者记录为0",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "sourceId",
+                "primaryKey": false,
+                "viewDeclare": ["detail", "lite"],
+                "defaultValue": 0
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "value": 105,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": ["detail"],
+                "constraint": "",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "input": {
+                        "name": "服务项",
+                        "unit": "个",
+                        "owner": "/panel/hub/service",
+                        "trigger": "/panel/hub/service/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                },
+                "functions": {
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/hub/service",
+                            "trigger": "/panel/hub/service/:id",
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/hub/service",
+                            "trigger": "/panel/hub/service/:id",
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    }
+                },
+                "teardown": {
+                    "eventID": "/totalizator/unregister/",
+                    "input": {
+                        "name": "服务项",
+                        "unit": "个",
+                        "owner": "/panel/hub/service",
+                        "trigger": "/panel/hub/service/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                }
+            }
+        }
+    ],
+    "indexes": [
+        {
+            "name": "idx_service_namespace_key",
+            "fields": [
+                "namespace",
+                "key"
+            ]
+        }
+    ]
+}

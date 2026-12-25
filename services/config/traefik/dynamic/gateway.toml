@@ -1,0 +1,14 @@
+# External service callers use the same governed entry as platform service
+# dispatch. Only service invocation paths are exposed, never Gateway control APIs.
+# magicGateway enforces CAS's fail-closed tenant ingress availability probe in-process
+# before auth over a pooled connection + singleflight without Traefik forwardAuth short connections.
+[http.routers.gateway-services]
+entryPoints = ["https"]
+rule = "HostRegexp(`{host:.+[.].+}`) && PathPrefix(`/api/v1/gateway/services/`)"
+priority = 2200
+middlewares = ["content-compress@file"]
+service = "gateway-services"
+
+[http.services.gateway-services.loadBalancer]
+[[http.services.gateway-services.loadBalancer.servers]]
+url = "http://magicgateway:8080/"

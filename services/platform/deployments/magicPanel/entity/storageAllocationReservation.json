@@ -1,0 +1,419 @@
+{
+    "id": 0,
+    "name": "storage-allocation-reservation",
+    "showName": "存储分配预占",
+    "icon": "",
+    "pkgPath": "/panel/database",
+    "description": "存储分配预占资源",
+    "fields": [
+        {
+            "name": "id",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "namespace",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "namespace",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "applicationDeploymentId",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "applicationDeploymentId",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "slot",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "slot",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "instanceId",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "instanceId",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "databaseResourceId",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "databaseResourceId",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "schemaResourceId",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "schemaResourceId",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "reservedDatabases",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "reservedDatabases",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "reservedSchemas",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "reservedSchemas",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "reservedConnections",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "reservedConnections",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createdDatabase",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "boolean",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createdDatabase",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createdSchema",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "boolean",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createdSchema",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "schemaCapacityCommitted",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "boolean",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "schemaCapacityCommitted",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "instanceCapacityCommitted",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "boolean",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "instanceCapacityCommitted",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "status",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "resourceVersion",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "resourceVersion",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "updateTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        }
+    ],
+    "blockInfo": null,
+    "serviceExpose": null,
+    "version": "0.0.1",
+    "status": 2
+}

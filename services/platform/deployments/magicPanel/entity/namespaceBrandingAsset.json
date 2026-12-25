@@ -1,0 +1,268 @@
+{
+  "id": 0,
+  "name": "namespaceBrandingAsset",
+  "showName": "Namespace 平台外观资源",
+  "icon": "/static/files/share/panel/support.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/presentation",
+  "description": "NamespaceBranding 聚合拥有的不可变图片引用及受控元数据",
+  "fields": [
+    {
+      "name": "id",
+      "description": "稳定标识",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "auto",
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "namespace",
+      "description": "所属 Namespace",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "namespace",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "slot",
+      "description": "受控资源槽位",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "slot",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "name",
+      "description": "服务端生成文件名",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "name",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "fileRef",
+      "description": "magicFile 内部不可变引用",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "fileRef",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "digest",
+      "description": "SHA-256 内容摘要",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "digest",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "mediaType",
+      "description": "服务端识别的图片媒体类型",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "mediaType",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "width",
+      "description": "图片宽度",
+      "type": {
+        "name": "int",
+        "pkgPath": "",
+        "description": "",
+        "value": 104,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "width",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "height",
+      "description": "图片高度",
+      "type": {
+        "name": "int",
+        "pkgPath": "",
+        "description": "",
+        "value": 104,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "height",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "size",
+      "description": "内容字节数",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "size",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resourceVersion",
+      "description": "资源版本",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resourceVersion",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": 1
+      }
+    },
+    {
+      "name": "updatedBy",
+      "description": "最近更新账号 SubjectRef",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "value": 113,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createTime",
+      "description": "创建时间",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createTime",
+        "primaryKey": false,
+        "viewDeclare": ["detail"],
+        "constraint": "ro",
+        "defaultValue": "$referenceExtData.currentTimeStamp()"
+      }
+    },
+    {
+      "name": "updateTime",
+      "description": "更新时间",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "value": 105,
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updateTime",
+        "primaryKey": false,
+        "viewDeclare": ["detail", "lite"],
+        "defaultValue": "$referenceExtData.currentTimeStamp()"
+      }
+    }
+  ],
+  "blockInfo": [],
+  "uniqueConstraints": [{"name":"uq_branding_asset_slot","fields":["namespace","slot"]}]
+}

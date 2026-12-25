@@ -1,0 +1,25 @@
+{
+  "id": 0,
+  "name": "assignment",
+  "showName": "应用访问分配",
+  "icon": "/static/files/share/panel/application.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/application/installation",
+  "description": "账号的应用固定访问级别分配",
+  "fields": [
+    {"name":"id","description":"","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"valueDeclare":"snowflake","viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"installationId","description":"应用安装 ID","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"installationId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationUuid","description":"稳定应用 UUID","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationUuid","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"subjectId","description":"账号或主体 ID","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"subjectId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"accessLevel","description":"viewer/editor/manager","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"accessLevel","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"roleKey","description":"打包应用分配角色键","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"roleKey","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"reason","description":"分配原因","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"reason","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"assignedBy","description":"操作账号身份","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"assignedBy","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"namespace","description":"所属命名空间","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"createTime","description":"创建时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"createTime","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"updateTime","description":"更新时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"updateTime","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}}
+  ],
+  "uniqueConstraints": [{"name":"uq_application_assignment_subject","fields":["namespace","installationId","subjectId"]}],
+  "blockInfo": []
+}

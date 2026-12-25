@@ -1,0 +1,32 @@
+{
+  "id": 0,
+  "name": "revision",
+  "showName": "应用发布版本",
+  "icon": "/static/files/share/panel/application.svg",
+  "version": "0.0.1",
+  "status": 2,
+  "pkgPath": "/panel/application/definition",
+  "description": "应用定义的不可变发布快照",
+  "fields": [
+    {"name":"id","description":"","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"valueDeclare":"snowflake","viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationDefinitionId","description":"应用定义 ID","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationDefinitionId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationUuid","description":"稳定应用 UUID","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationUuid","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"applicationKey","description":"稳定应用键","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationKey","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"version","description":"单调递增版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"version","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"definitionVersion","description":"草稿并发版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"definitionVersion","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"runtimeType","description":"运行时类型","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"runtimeType","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"digest","description":"规范化快照摘要","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"digest","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"changeLog","description":"版本说明","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"changeLog","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"applicationSnapshot","description":"应用定义强类型快照","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"applicationSnapshot","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"entitySnapshot","description":"实体定义强类型快照","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"entitySnapshot","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"contentSnapshot","description":"页面、独立功能块及可选文件冻结材料","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"contentSnapshot","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"createdBy","description":"发布账号 SubjectRef","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"createdBy","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"namespace","description":"所属命名空间","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail"],"defaultValue":null}},
+    {"name":"createdAt","description":"发布时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"createdAt","primaryKey":false,"viewDeclare":["detail","lite"],"constraint":"ro","defaultValue":"$referenceExtData.currentTimeStamp()"}}
+  ],
+  "uniqueConstraints": [
+    {"name":"uq_revision_app_version","fields":["namespace","applicationDefinitionId","version"]},
+    {"name":"uq_revision_app_definition","fields":["namespace","applicationDefinitionId","definitionVersion"]}
+  ],
+  "blockInfo": []
+}

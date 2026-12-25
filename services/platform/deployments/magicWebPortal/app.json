@@ -1,0 +1,16 @@
+{
+  "apiVersion": "magic.application/v1",
+  "applicationRef": {"uuid": "8d3f5398da4e437ca918477acf286a0a", "name": "magicWebPortal"},
+  "releaseRef": {"application": "magicWebPortal", "version": "0.0.1"},
+  "runtime": {
+    "application": {
+      "pkgPrefix": "portal",
+      "icon": "/static/files/share/panel/icon.svg",
+      "catalog": "inner",
+      "description": "Platform web portal",
+      "storageRequired": false
+    },
+    "listeners": [{"key": "http", "protocol": "http", "port": 8080, "readyPath": "/health"}],
+    "configuration": {}
+  }
+}

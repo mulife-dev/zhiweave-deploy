@@ -1,0 +1,196 @@
+{
+    "id": 0,
+    "name": "namespace-storage-placement",
+    "showName": "数据库实例使用范围",
+    "icon": "",
+    "pkgPath": "/panel/database",
+    "description": "数据库实例跨 Namespace 共享或独占策略",
+    "fields": [
+        {
+            "name": "id",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "targetNamespace",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "targetNamespace",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "instance",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "instance",
+                "pkgPath": "/panel/database",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "instance",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "mode",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "mode",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "status",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "resourceVersion",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "resourceVersion",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "createTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        },
+        {
+            "name": "updateTime",
+            "showName": "",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "valueDeclare": "",
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "",
+                "defaultValue": null
+            }
+        }
+    ],
+    "blockInfo": null,
+    "serviceExpose": null,
+    "version": "0.0.1",
+    "status": 2
+}

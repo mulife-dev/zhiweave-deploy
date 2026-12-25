@@ -1,0 +1,27 @@
+# Runtime state, secrets, and generated artifacts
+services/.env
+services/.lifecycle.lock
+services/data/
+services/log/
+services/runtime/
+services/secret/
+services/temp/
+apps/config/
+apps/compose/
+apps/data/
+apps/instances/
+apps/log/
+apps/runtime/
+apps/temp/
+images/
+release/
+platform*.tgz
+
+# Local caches and temporary files
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.tmp
+*.log
+*.bak

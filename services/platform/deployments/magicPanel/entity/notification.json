@@ -1,0 +1,325 @@
+{
+    "id": 0,
+    "name": "notification",
+    "showName": "系统通知",
+    "icon": "/static/files/share/panel/support.svg",
+    "version": "0.0.1",
+    "status": 2,
+    "pkgPath": "/panel/support",
+    "description": "系统通知",
+    "fields": [
+        {
+            "name": "id",
+            "description": "",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "id",
+                "primaryKey": true,
+                "valueDeclare": "auto",
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "catalog",
+            "description": "通知分类",
+            "type": {
+                "name": "catalog",
+                "pkgPath": "/panel/infra",
+                "description": "",
+                "isPtr": true,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "catalog",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "title",
+            "description": "通知标题",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "title",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "content",
+            "description": "通知内容",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "content",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "scope",
+            "description": "发布目标命名空间列表，由发布者所属命名空间的授权 scope 限定",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": {
+                    "name": "string",
+                    "pkgPath": "",
+                    "description": "",
+                    "isPtr": false,
+                    "elemType": null
+                }
+            },
+            "spec": {
+                "fieldName": "scope",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "audience",
+            "description": "接收对象：all 全部用户，authenticated 登录用户，anonymous 未登录访客",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "audience",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ],
+                "defaultValue": "all"
+            }
+        },
+        {
+            "name": "status",
+            "description": "通知状态",
+            "type": {
+                "name": "int",
+                "pkgPath": "",
+                "description": "",
+                "value": 104,
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "status",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail",
+                    "lite"
+                ]
+            }
+        },
+        {
+            "name": "publisher",
+            "description": "发布者ID",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "publisher",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "defaultValue": "$referenceExtData.entity.name"
+            }
+        },
+        {
+            "name": "ownerNamespace",
+            "description": "公告所有者命名空间，仅用于管理边界，不限制跨命名空间投递",
+            "type": {
+                "name": "string",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "ownerNamespace",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "name": "createTime",
+            "description": "创建时间",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "createTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        },
+        {
+            "name": "updateTime",
+            "description": "更新时间",
+            "type": {
+                "name": "int64",
+                "pkgPath": "",
+                "description": "",
+                "isPtr": false,
+                "elemType": null
+            },
+            "spec": {
+                "fieldName": "updateTime",
+                "primaryKey": false,
+                "viewDeclare": [
+                    "detail"
+                ],
+                "constraint": "ro",
+                "defaultValue": "$referenceExtData.currentTimeStamp()"
+            }
+        }
+    ],
+    "blockInfo": [
+        {
+            "id": "43efe293712b4da38c4d85d1363b717e",
+            "stageInfo": {
+                "startup": {
+                    "eventID": "/totalizator/register/",
+                    "input": {
+                        "name": "系统通知",
+                        "unit": "条",
+                        "owner": "/panel/support/notification",
+                        "trigger": "/panel/support/notification/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                },
+                "functions": {
+                    "insert": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/support/notification",
+                            "trigger": "/panel/support/notification/:id",
+                            "action": "insert",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/totalizator/refresh/",
+                        "input": {
+                            "owner": "/panel/support/notification",
+                            "trigger": "/panel/support/notification/:id",
+                            "action": "delete",
+                            "namespace": "$referenceExtData.namespace"
+                        },
+                        "checkType": "postCheck"
+                    }
+                },
+                "teardown": {
+                    "eventID": "/totalizator/unregister/",
+                    "input": {
+                        "name": "系统通知",
+                        "unit": "条",
+                        "owner": "/panel/support/notification",
+                        "trigger": "/panel/support/notification/:id",
+                        "period": [
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "namespace": "*"
+                    },
+                    "checkType": "postCheck"
+                }
+            }
+        },
+        {
+            "id": "09138b378904438fb8f97831fdfae761",
+            "stageInfo": {
+                "functions": {
+                    "insert": {
+                        "eventID": "/operation/logs",
+                        "operationName": "新建",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "delete": {
+                        "eventID": "/operation/logs",
+                        "operationName": "删除",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    },
+                    "update": {
+                        "eventID": "/operation/logs",
+                        "operationName": "更新",
+                        "input": {
+                            "entity": "$referenceEntity",
+                            "value": "$referenceValue"
+                        },
+                        "checkType": "postCheck"
+                    }
+                }
+            }
+        }
+    ]
+}

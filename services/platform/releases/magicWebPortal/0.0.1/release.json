@@ -1,0 +1,7 @@
+{
+  "apiVersion": "magic.release/v1",
+  "applicationRef": {"uuid": "8d3f5398da4e437ca918477acf286a0a", "name": "magicWebPortal"},
+  "version": "0.0.1",
+  "imageDigest": "sha256:5088fb44fcc59652dd9198865c08c8c3afd183bef63d17d7749e04c6a123b0f3",
+  "authorizationCatalogDigest": "cc40aa770ded74667e149a234af161487849c5ba5f9fbbdc680744697daf4243"
+}

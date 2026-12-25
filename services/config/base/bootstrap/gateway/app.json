@@ -1,0 +1,11 @@
+{
+  "uuid": "89d45e11c5fc4e8897a9340c2f3de975",
+  "name": "magicGateway",
+  "pkgPrefix": "gateway",
+  "icon": "/static/files/share/panel/icon.svg",
+  "catalog": "inner",
+  "domain": "mulife.vip",
+  "description": "Platform service gateway",
+  "artifact": "magicGateway@0.0.1",
+  "storageRequired": false
+}

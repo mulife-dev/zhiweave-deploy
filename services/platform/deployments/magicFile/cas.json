@@ -1,0 +1,100 @@
+{
+  "apiVersion": "magic.cas/v1",
+  "applicationRef": {
+    "uuid": "09c577cc393c40d3bf1598c3376c968e",
+    "name": "magicFile"
+  },
+  "namespaces": [
+    {
+      "key": "panel",
+      "name": "panel",
+      "description": "Platform control namespace",
+      "status": "enabled",
+      "scopeNamespaces": [
+        "*"
+      ],
+      "accounts": []
+    }
+  ],
+  "roles": [
+    {
+      "key": "file-viewer",
+      "name": "文件查看者",
+      "group": "file-management",
+      "description": "查看当前命名空间的文件元数据并读取文件内容。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicfile.management.files.read"
+        ]
+      },
+      "scene": "management",
+      "namespaceMode": "namespace",
+      "subjectKinds": [
+        "human"
+      ],
+      "humanAssignable": true
+    },
+    {
+      "key": "file-editor",
+      "name": "文件编辑者",
+      "group": "file-management",
+      "description": "查看、上传和更新当前命名空间的文件，但不包含删除权限。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicfile.management.files.read",
+          "magicfile.management.files.write"
+        ]
+      },
+      "scene": "management",
+      "namespaceMode": "namespace",
+      "subjectKinds": [
+        "human"
+      ],
+      "humanAssignable": true
+    },
+    {
+      "key": "file-manager",
+      "name": "文件管理者",
+      "group": "file-management",
+      "description": "完整管理当前命名空间的文件，包括查看、上传、更新和删除。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicfile.management.files.read",
+          "magicfile.management.files.write",
+          "magicfile.management.files.delete"
+        ]
+      },
+      "scene": "management",
+      "namespaceMode": "namespace",
+      "subjectKinds": [
+        "human"
+      ],
+      "humanAssignable": true
+    },
+    {
+      "key": "self-file-user",
+      "name": "个人文件用户",
+      "group": "file-usage",
+      "description": "查看和维护当前账号自己的文件。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicfile.usage.self-files.read",
+          "magicfile.usage.self-files.write"
+        ]
+      },
+      "scene": "usage",
+      "namespaceMode": "self",
+      "subjectKinds": [
+        "human"
+      ],
+      "humanAssignable": true
+    }
+  ],
+  "profiles": [],
+  "identities": [],
+  "runtimeSecurityBindings": []
+}

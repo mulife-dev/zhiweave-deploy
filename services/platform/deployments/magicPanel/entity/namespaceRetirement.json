@@ -1,0 +1,16 @@
+{
+  "id": 0, "name": "namespaceRetirement", "showName": "租户退役清理协调", "pkgPath": "/panel/presentation", "version": "0.0.1", "status": 2,
+  "description": "Panel 独立 CAS 删除身份及品牌清理记录；不含用户凭据",
+  "fields": [
+    {"name":"id","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"id","primaryKey":true,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"namespace","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespace","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"targetNamespace","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"targetNamespace","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"namespaceId","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"namespaceId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"expectedVersion","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"expectedVersion","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"requestId","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"requestId","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=32"}},
+    {"name":"phase","type":{"name":"string","pkgPath":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"phase","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null,"constraint":"max=255"}},
+    {"name":"revision","type":{"name":"int64","pkgPath":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"revision","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}}
+  ],
+  "blockInfo": [], "indexes": [],
+  "uniqueConstraints": [{"name":"uq_namespace_retirement_identity","fields":["namespace","targetNamespace","namespaceId"]}]
+}

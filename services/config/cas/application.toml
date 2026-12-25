@@ -1,0 +1,55 @@
+endpointName = "magicCas"
+bindPort = 8080
+baseService = "http://magicbase:8080"
+
+[serviceDependencies.magicBase]
+kind = "required"
+target = "http://magicbase:8080"
+
+[applicationInfo]
+uuid = "9baf0ead34614e7494b0d1ed9e81bff8"
+name = "magicCas"
+
+[base]
+privateStorageAccessKeyFile = "/var/app/secret/cas/private-storage-access-key"
+
+[oauth]
+issuer = "https://panel.local.vpc"
+baseURL = "https://panel.local.vpc/api/v1/cas"
+internalHosts = "magiccas:8080"
+loginUIPath = "/login/cas"
+signingKeyFile = "/var/app/secret/cas/oidc-rs256.pem"
+signingKeyKID = "magiccas-local-20260726"
+ssoCookieSecure = true
+ssoSessionTTLSeconds = 28800
+rememberedSSOMaxAgeSeconds = 2592000
+
+[bootstrap.auth]
+namespace = "panel"
+adminAccount = "platform-admin"
+adminPasswordFile = "/var/app/secret/cas/bootstrap-admin-password"
+
+# Source throttling is independent of password failure lockout. Restart CAS after changes.
+[oauth.loginRate]
+enabled = true
+maxAttempts = 30
+windowSeconds = 60
+blockSeconds = 300
+
+# CAS security audit. 0 days keeps ledger records indefinitely; restart after edits.
+[logging.securityAudit]
+retentionDays = 90
+cleanupIntervalSeconds = 300
+cleanupBatchSize = 500
+cleanupMaxBatches = 20
+spoolDirectory = "/var/app/data/security-audit-pending"
+maxPendingEvents = 10000
+
+# Foreground namespace identity initialization; compensation has its own budget.
+[namespace]
+provisioningTimeoutSeconds = 60
+
+# Only these operator-owned proxies may supply access-source metadata.
+[http.source]
+trustedProxyCIDRs = ""
+trustedProxyHosts = "traefik,magicpanel,magicgateway"

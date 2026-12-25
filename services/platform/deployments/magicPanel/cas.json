@@ -1,0 +1,334 @@
+{
+  "apiVersion": "magic.cas/v1",
+  "applicationRef": {
+    "uuid": "5b915b5f2c8349c4ae3d2a25eb04d79a",
+    "name": "magicPanel"
+  },
+  "namespaces": [
+    {
+      "key": "panel",
+      "name": "panel",
+      "description": "Platform control namespace",
+      "status": "enabled",
+      "scopeNamespaces": [
+        "*"
+      ],
+      "accounts": []
+    }
+  ],
+  "roles": [
+    {
+      "key": "runtime-execution-agent",
+      "name": "运行实例执行分配读取者",
+      "group": "operations",
+      "description": "仅允许实例服务身份读取自身完整执行分配，不授予模型管理、凭据管理或实例接管权限。",
+      "scene": "operations",
+      "namespaceMode": "platform",
+      "subjectKinds": [
+        "service"
+      ],
+      "humanAssignable": false,
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicrunner.operations.runtime-execution.read"
+        ]
+      }
+    },
+    {
+      "key": "control-plane-runtime",
+      "name": "平台控制运行时",
+      "group": "runtime",
+      "description": "供 magicPanel 控制服务读取 CAS 控制信息、管理订阅凭据并为已批准的部署计划申请短期安装授权。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "cas.accounts.read",
+          "cas.application-access.manage",
+          "cas.audit.read",
+          "cas.clients.manage",
+          "cas.clients.read",
+          "cas.deployment-authorities.issue",
+          "cas.endpoints.manage",
+          "cas.endpoints.read",
+          "cas.entities.read",
+          "cas.metrics.read",
+          "cas.namespaces.read",
+          "cas.namespaces.retire",
+          "cas.resource-tokens.check",
+          "cas.subject-authorizations.check",
+          "cas.roles.read"
+        ]
+      },
+      "scene": "operations",
+      "namespaceMode": "namespace",
+      "subjectKinds": [
+        "service"
+      ],
+      "humanAssignable": false
+    },
+    {
+      "key": "file-reference-runtime",
+      "name": "部署制品文件引用运行时",
+      "group": "runtime",
+      "description": "仅消费用途、账号和 Namespace 绑定的短期上传引用并读取已绑定制品。",
+      "privilegeSource": {
+        "kind": "scopeRefs",
+        "refs": [
+          "magicfile.operations.upload-references.read",
+          "magicfile.operations.upload-references.write"
+        ]
+      },
+      "scene": "operations",
+      "namespaceMode": "platform",
+      "subjectKinds": [
+        "service"
+      ],
+      "humanAssignable": false
+    }
+  ],
+  "profiles": [],
+  "identities": [
+    {
+      "key": "runtime-gateway",
+      "kind": "service",
+      "namespaceRef": "panel",
+      "runtimeBinding": "runtimeInstance-platform-gateway",
+      "credentialRef": "runtime-gateway",
+      "audiences": [
+        "api://magicrunner"
+      ],
+      "scopeRefs": [
+        "magicrunner.operations.runtime-execution.read"
+      ],
+      "roleRefs": [
+        "runtime-execution-agent"
+      ],
+      "endpointRoleRefs": [
+        "runtime-execution-agent"
+      ]
+    },
+    {
+      "key": "control",
+      "kind": "service",
+      "namespaceRef": "panel",
+      "runtimeBinding": "controlClient",
+      "credentialRef": "control",
+      "audiences": [
+        "api://management"
+      ],
+      "scopeRefs": [
+        "cas.accounts.read",
+        "cas.application-access.manage",
+        "cas.audit.read",
+        "cas.clients.manage",
+        "cas.clients.read",
+        "cas.deployment-authorities.issue",
+        "cas.endpoints.manage",
+        "cas.endpoints.read",
+        "cas.entities.read",
+        "cas.metrics.read",
+        "cas.namespaces.read",
+        "cas.namespaces.retire",
+        "cas.resource-tokens.check",
+        "cas.subject-authorizations.check",
+        "cas.roles.read"
+      ],
+      "roleRefs": [
+        "control-plane-runtime"
+      ],
+      "endpointRoleRefs": [
+        "control-plane-runtime"
+      ]
+    },
+    {
+      "key": "bff",
+      "kind": "web",
+      "namespaceRef": "panel",
+      "runtimeBinding": "bff",
+      "credentialRef": "bff",
+      "audiences": [
+        "api://magicfile",
+        "api://magicrunner",
+        "api://management"
+      ],
+      "scopeRefs": [
+        "cas.accounts.manage",
+        "cas.accounts.read",
+        "cas.audit.read",
+        "cas.clients.manage",
+        "cas.clients.read",
+        "cas.endpoints.manage",
+        "cas.endpoints.read",
+        "cas.entities.read",
+        "cas.federations.manage",
+        "cas.federations.read",
+        "cas.metrics.read",
+        "cas.namespaces.manage",
+        "cas.namespaces.read",
+        "cas.registrations.read",
+        "cas.registrations.review",
+        "cas.roles.manage",
+        "cas.roles.read",
+        "cas.tokens.revoke",
+        "email",
+        "magicfile.management.files.delete",
+        "magicfile.management.files.read",
+        "magicfile.management.files.write",
+        "magicfile.usage.self-files.read",
+        "magicfile.usage.self-files.write",
+        "magicrunner.management.applications.delete",
+        "magicrunner.management.applications.read",
+        "magicrunner.management.applications.write",
+        "magicrunner.management.application-revisions.read",
+        "magicrunner.management.application-revisions.write",
+        "magicrunner.management.application-installations.delete",
+        "magicrunner.management.application-installations.read",
+        "magicrunner.management.application-installations.write",
+        "magicrunner.management.application-assignments.read",
+        "magicrunner.management.application-assignments.write",
+        "magicrunner.management.application-assignments.delete",
+        "magicrunner.management.application-model-packages.delete",
+        "magicrunner.management.application-model-packages.read",
+        "magicrunner.management.application-model-packages.write",
+        "magicrunner.management.application-deployment-packages.delete",
+        "magicrunner.management.application-deployment-packages.read",
+        "magicrunner.management.application-deployment-packages.write",
+        "magicrunner.management.application-deployment-requests.read",
+        "magicrunner.management.application-deployment-requests.write",
+        "magicrunner.management.catalogs.delete",
+        "magicrunner.management.catalogs.read",
+        "magicrunner.management.catalogs.write",
+        "magicrunner.management.entities.delete",
+        "magicrunner.management.entities.read",
+        "magicrunner.management.entities.write",
+        "magicrunner.management.publications.delete",
+        "magicrunner.management.publications.read",
+        "magicrunner.management.publications.write",
+        "magicrunner.management.services.delete",
+        "magicrunner.management.services.read",
+        "magicrunner.management.services.write",
+        "magicrunner.management.subscriptions.delete",
+        "magicrunner.management.subscriptions.read",
+        "magicrunner.management.subscriptions.write",
+        "magicrunner.management.support.delete",
+        "magicrunner.management.support.read",
+        "magicrunner.management.support.write",
+        "magicrunner.operations.namespace-branding.delete",
+        "magicrunner.operations.namespace-branding.read",
+        "magicrunner.operations.namespace-branding.write",
+        "magicrunner.operations.session-policy.delete",
+        "magicrunner.operations.session-policy.read",
+        "magicrunner.operations.session-policy.write",
+        "magicrunner.operations.audit.read",
+        "magicrunner.operations.application-deployment-requests.read",
+        "magicrunner.operations.application-deployment-requests.write",
+        "magicrunner.operations.application-deployment-operations.read",
+        "magicrunner.operations.application-deployment-operations.write",
+        "magicrunner.operations.database-instances.delete",
+        "magicrunner.operations.database-instances.read",
+        "magicrunner.operations.database-instances.write",
+        "magicrunner.operations.namespace-storage-placements.read",
+        "magicrunner.operations.namespace-storage-placements.write",
+        "magicrunner.operations.namespaces.delete",
+        "magicrunner.operations.namespaces.write",
+        "magicrunner.operations.runtime.read",
+        "magicrunner.operations.runtime-placements.read",
+        "magicrunner.operations.runtime-placements.write",
+        "magicrunner.operations.storage-resources.read",
+        "magicrunner.usage.apps.data.delete",
+        "magicrunner.usage.apps.data.execute",
+        "magicrunner.usage.apps.data.read",
+        "magicrunner.usage.apps.data.write",
+        "magicrunner.usage.apps.runtime.read",
+        "magicrunner.usage.gateway.read",
+        "magicrunner.usage.mcp.read",
+        "magicrunner.usage.mcp.write",
+        "magicrunner.usage.panel-profile.read",
+        "magicrunner.usage.portal.applications.read",
+        "magicrunner.usage.portal.credentials.delete",
+        "magicrunner.usage.portal.credentials.read",
+        "magicrunner.usage.portal.credentials.write",
+        "magicrunner.usage.portal.feedback.read",
+        "magicrunner.usage.portal.feedback.write",
+        "magicrunner.usage.portal.notifications.read",
+        "magicrunner.usage.portal.notifications.write",
+        "magicrunner.usage.portal.profile.read",
+        "magicrunner.usage.portal.services.read",
+        "magicrunner.usage.portal.subscriptions.delete",
+        "magicrunner.usage.portal.subscriptions.read",
+        "magicrunner.usage.portal.subscriptions.write",
+        "magicrunner.usage.system-context.read",
+        "openid",
+        "profile",
+        "magicrunner.operations.log-retention.read",
+        "magicrunner.operations.log-retention.write"
+      ],
+      "roleRefs": [],
+      "redirectPaths": [
+        "/api/v1/web/auth/callback"
+      ],
+      "postLogoutRedirectPaths": [
+        "/login/"
+      ]
+    },
+    {
+      "key": "file",
+      "kind": "service",
+      "namespaceRef": "panel",
+      "runtimeBinding": "fileClient",
+      "credentialRef": "file",
+      "audiences": [
+        "api://magicfile"
+      ],
+      "scopeRefs": [
+        "magicfile.operations.upload-references.read",
+        "magicfile.operations.upload-references.write"
+      ],
+      "roleRefs": [
+        "file-reference-runtime"
+      ],
+      "endpointRoleRefs": [
+        "file-reference-runtime"
+      ]
+    }
+  ],
+  "runtimeSecurityBindings": [
+    {
+      "key": "bff-private-storage",
+      "runtimeBinding": "bffPrivateStorage",
+      "secretRef": "bff-private-storage",
+      "mode": "secretRef"
+    },
+    {
+      "key": "bff-session-encryption",
+      "runtimeBinding": "bffSessionEncryption",
+      "secretRef": "bff-session-encryption",
+      "mode": "generated"
+    },
+    {
+      "key": "runtime-receipt",
+      "runtimeBinding": "runtimeReceipt",
+      "secretRef": "runtime-receipt",
+      "mode": "generated"
+    },
+    {
+      "key": "entity-action-signing",
+      "runtimeBinding": "entityActionSigning",
+      "secretRef": "entity-action-signing",
+      "mode": "secretRef"
+    },
+    {
+      "key": "runtime-control-database",
+      "runtimeBinding": "runtimeControlDatabase",
+      "secretRef": "runtime-control-database",
+      "mode": "secretRef"
+    },
+    {
+      "key": "native-dependencies",
+      "runtimeBinding": "nativeDependencies",
+      "secretRef": "native-dependencies",
+      "mode": "secretRef"
+    }
+  ]
+}

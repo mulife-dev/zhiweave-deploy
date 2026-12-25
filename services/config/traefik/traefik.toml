@@ -1,0 +1,42 @@
+[log]
+level = "WARN"
+
+[serversTransport]
+maxIdleConnsPerHost = 256
+
+[entryPoints]
+
+[entryPoints.http]
+address = ":80"
+
+[entryPoints.https]
+address = ":443"
+
+# Internal-only metrics entrypoint on the container network (never published by entry compose).
+[entryPoints.metrics]
+address = ":8082"
+
+[metrics.prometheus]
+entryPoint = "metrics"
+addEntryPointsLabels = true
+addRoutersLabels = true
+addServicesLabels = true
+buckets = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0]
+
+# Filenames use these literal characters, encoded as path data. Keep encoded
+# slash/backslash/null rejected; downstream owners still enforce exact paths.
+[entryPoints.https.http.encodedCharacters]
+allowEncodedHash = true
+allowEncodedQuestionMark = true
+allowEncodedPercent = true
+
+[providers]
+
+[providers.docker]
+endpoint = "unix:///var/run/docker.sock"
+network = "mulife-vip"
+exposedByDefault = false
+
+[providers.file]
+directory = "/etc/traefik/dynamic"
+watch = true

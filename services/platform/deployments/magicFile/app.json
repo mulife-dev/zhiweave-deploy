@@ -1,0 +1,15 @@
+{
+  "apiVersion": "magic.application/v1",
+  "applicationRef": {"uuid": "09c577cc393c40d3bf1598c3376c968e", "name": "magicFile"},
+  "releaseRef": {"application": "magicFile", "version": "0.0.1"},
+  "runtime": {
+    "application": {"pkgPrefix": "file", "icon": "/static/files/share/file/icon.svg", "catalog": "inner", "description": "Platform file service", "storageRequired": true},
+    "listeners": [{"key": "http", "protocol": "http", "port": 8080, "readyPath": "/health/ready"}],
+    "configuration": {
+      "http": {"source": {"trustedProxyCIDRs": "", "trustedProxyHosts": "traefik,magicpanel,magicgateway"}},
+      "endpointName": "magicFile",
+      "uploadPath": "static",
+      "oauth": {"issuer": "https://panel.local.vpc", "resourceAudience": "api://magicfile"}
+    }
+  }
+}
