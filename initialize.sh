@@ -49,13 +49,11 @@ SECRET_DIR="$ROOT/services/secret"
 
 usage() {
   cat <<EOF
-Usage: $0 [--oem OEM_JSON] [--domain BASE_DOMAIN]
+Usage: $0 [--domain BASE_DOMAIN]
 
-  --oem OEM_JSON       Use a magic.oem/v1 product identity package. Asset
-                       references are resolved below the package directory.
   --domain BASE_DOMAIN  Set the deployment base domain. Public hosts become
                         panel.BASE_DOMAIN and apm.BASE_DOMAIN.
-                        Overrides the OEM baseDomain for this materialization.
+                        Overrides the default base domain for this materialization.
 EOF
 }
 
@@ -64,15 +62,6 @@ DOMAIN_ARGUMENT_SET=false
 OEM_CONFIG_ARGUMENT=$DEFAULT_OEM_CONFIG
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --oem)
-      [ "$#" -ge 2 ] || { echo '--oem requires a value' >&2; exit 1; }
-      OEM_CONFIG_ARGUMENT=$2
-      shift 2
-      ;;
-    --oem=*)
-      OEM_CONFIG_ARGUMENT=${1#--oem=}
-      shift
-      ;;
     --domain)
       [ "$#" -ge 2 ] || { echo '--domain requires a value' >&2; exit 1; }
       DOMAIN_ARGUMENT=$2

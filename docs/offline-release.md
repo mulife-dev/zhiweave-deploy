@@ -13,7 +13,7 @@
 导出产物包含：
 
 - 全部生命周期入口脚本与运行期辅助脚本；
-- `services/` 静态编排、配置模板、当前生效 OEM 包、平台发行声明及全量镜像锁 `services/images.lock.json`；
+- `services/` 静态编排、配置模板、平台默认品牌配置、平台发行声明及全量镜像锁 `services/images.lock.json`；
 - `apps/releases/` 与 `apps/deployments/`（如已配置静态应用交付输入）；
 - `images/` 下全部必需容器镜像的 `.tar` 归档。
 

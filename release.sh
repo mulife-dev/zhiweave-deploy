@@ -91,8 +91,7 @@ copy_static_config() {
 
 copy_static_config
 
-# Release the product identity that is actually active, including an external
-# --oem package and the final domain override. This keeps offline ingress,
+# Release the active platform product identity and final domain override. This keeps offline ingress,
 # authentication and browser branding on one deployment contract.
 cp -R "$ROOT/services/runtime/oem" "$RELEASE_PATH/services/oem"
 cp "$ROOT/services/.env.example" "$ROOT/services/runtime.env.example" "$RELEASE_PATH/services/"

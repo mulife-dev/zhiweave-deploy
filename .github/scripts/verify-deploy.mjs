@@ -23,6 +23,20 @@ const ALLOWED_ROOT_FILES = new Set([
 
 const ALLOWED_ROOT_DIRS = new Set(['.git', '.github', 'apps', 'docs', 'scripts', 'services']);
 
+const ALLOWED_SERVICES_ENTRIES = new Set([
+  '.env.example',
+  'runtime.env.example',
+  'compose',
+  'config',
+  'oem',
+  'platform',
+  'images.lock.json',
+]);
+
+const ALLOWED_APPS_ENTRIES = new Set(['README.md', 'releases', 'deployments']);
+
+const ALLOWED_ENV_EXAMPLES = new Set(['services/.env.example', 'services/runtime.env.example']);
+
 const EXPECTED_RUNTIME_SCRIPTS = new Set([
   'application-config-preflight.py',
   'application-runtime-layout.sh',
@@ -51,6 +65,10 @@ const EXPECTED_RUNTIME_SCRIPTS = new Set([
   'runtime-validation.sh',
 ]);
 
+const BINARY_EXT_RE = /\.(png|jpe?g|webp|ico|gif|zip|tar|gz|tgz)$/i;
+const FORBIDDEN_SECRET_EXT_RE = /\.(pem|key|p12|pfx|jks|crt|der)$/i;
+const PEM_KEY_RE = /-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----/;
+
 const FORBIDDEN_GLOBAL_PATTERNS = [
   { label: '本机路径 /home/', pattern: /\/home\/[a-z0-9_-]+/i },
   { label: '本机路径 /Users/', pattern: /\/Users\/[a-z0-9_-]+/i },
@@ -62,18 +80,20 @@ const FORBIDDEN_GLOBAL_PATTERNS = [
   { label: '内部评审标识 RCY-', pattern: /\bRCY-[A-Z0-9]+\b/ },
   { label: '内部子域名 mulife.vip', pattern: /(?:default|test|apm)\.mulife\.vip/i },
   { label: '敏感弱口令片段', pattern: /yuxiang/i },
-  { label: '私钥材料', pattern: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
+  { label: 'OEM 命令行参数 --oem', pattern: /(?:^|[\s`'"])--oem(?:[\s=`'"]|$)/ },
+  { label: '私钥材料', pattern: PEM_KEY_RE },
 ];
 
 const FORBIDDEN_DOC_PATTERNS = [
   {
     label: '内部仓库名',
     pattern:
-      /\b(?:magicPlatform|magicRunner|magicBase|magicCas|magicFile|magicWebPortal|magicOrm|magicCommon|magicEngine|magicModulesRepo)\b/,
+      /\b(?:magicPlatform|magicRunner|magicBase|magicCas|magicFile|magicWebPortal|magicOrm|magicCommon|magicEngine|magicModulesRepo|magicDataHub|magicLicense|magic-license-go)\b/,
   },
   { label: '开发模式开关', pattern: /MAGIC_DEPLOYMENT_MODE/ },
   { label: '开发更新入口', pattern: /\bupdate\.sh\b/ },
   { label: '内部开发域名 local.vpc', pattern: /local\.vpc/i },
+  { label: 'OEM 定制术语', pattern: /(?<![a-zA-Z0-9_/-])oem(?![a-zA-Z0-9_/-])|magic\.oem|oem-customization/i },
 ];
 
 const SECRET_KEYS = new Set(['password', 'clientsecret', 'privatekey', 'accesstoken', 'refreshtoken']);
@@ -114,7 +134,9 @@ function walk(dirPath, relPrefix = '') {
 
 // 1. 根入口与目录白名单
 for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
-  if (entry.isDirectory()) {
+  if (entry.isSymbolicLink()) {
+    errors.push(`根目录禁止符号链接: ${entry.name}`);
+  } else if (entry.isDirectory()) {
     if (!ALLOWED_ROOT_DIRS.has(entry.name)) {
       errors.push(`未登记的根目录: ${entry.name}`);
     }
@@ -122,12 +144,35 @@ for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
     if (!ALLOWED_ROOT_FILES.has(entry.name)) {
       errors.push(`未登记的根文件: ${entry.name}`);
     }
-  } else if (entry.isSymbolicLink()) {
-    errors.push(`根目录禁止符号链接: ${entry.name}`);
   }
 }
 
-// 2. scripts/ 严格限制为 25 个运行期辅助脚本
+// 2. services/ 与 apps/ 顶层白名单及禁用文档
+const servicesDir = path.join(rootDir, 'services');
+if (!fs.existsSync(servicesDir) || !fs.statSync(servicesDir).isDirectory()) {
+  errors.push('缺少 services/ 目录');
+} else {
+  for (const entry of fs.readdirSync(servicesDir, { withFileTypes: true })) {
+    if (!ALLOWED_SERVICES_ENTRIES.has(entry.name)) {
+      errors.push(`services/ 包含非允许条目: services/${entry.name}`);
+    }
+  }
+}
+
+const appsDir = path.join(rootDir, 'apps');
+if (fs.existsSync(appsDir) && fs.statSync(appsDir).isDirectory()) {
+  for (const entry of fs.readdirSync(appsDir, { withFileTypes: true })) {
+    if (!ALLOWED_APPS_ENTRIES.has(entry.name)) {
+      errors.push(`apps/ 包含非允许条目: apps/${entry.name}`);
+    }
+  }
+}
+
+if (fs.existsSync(path.join(rootDir, 'docs/oem-customization.md'))) {
+  errors.push('对外发布仓禁止包含 docs/oem-customization.md');
+}
+
+// 3. scripts/ 严格限制为 25 个运行期辅助脚本
 const scriptsDir = path.join(rootDir, 'scripts');
 if (!fs.existsSync(scriptsDir) || !fs.statSync(scriptsDir).isDirectory()) {
   errors.push('缺少 scripts/ 目录');
@@ -139,11 +184,6 @@ if (!fs.existsSync(scriptsDir) || !fs.statSync(scriptsDir).isDirectory()) {
   for (const name of actualScripts) {
     if (!EXPECTED_RUNTIME_SCRIPTS.has(name)) errors.push(`scripts/ 包含非允许脚本: ${name}`);
   }
-}
-
-// 3. apps/ 禁止出现 apps/models
-if (fs.existsSync(path.join(rootDir, 'apps/models'))) {
-  errors.push('对外发布仓禁止包含 apps/models/');
 }
 
 const files = walk(rootDir);
@@ -168,9 +208,16 @@ function checkJsonSecrets(val, rel) {
 }
 
 const verifySelf = path.join(rootDir, '.github/scripts/verify-deploy.mjs');
-const scanExts = /\.(md|sh|py|mjs|js|yml|yaml|json|toml|example)$/i;
 
 for (const { rel, full } of files) {
+  const baseName = path.basename(rel);
+  if ((baseName === '.env' || baseName.startsWith('.env.')) && !ALLOWED_ENV_EXAMPLES.has(rel)) {
+    errors.push(`禁止包含环境或秘密文件: ${rel}`);
+  }
+  if (FORBIDDEN_SECRET_EXT_RE.test(baseName)) {
+    errors.push(`禁止包含密钥或证书文件: ${rel}`);
+  }
+
   if (rel.endsWith('.sh')) {
     shCount++;
     if (bashAvailable) {
@@ -227,7 +274,6 @@ for (const { rel, full } of files) {
     }
   }
 
-  // Markdown 相对链接校验
   if (rel.endsWith('.md')) {
     const text = fs.readFileSync(full, 'utf8');
     const linkRe = /\]\(([^)]+)\)/g;
@@ -247,7 +293,6 @@ for (const { rel, full } of files) {
     }
   }
 
-  // release.sh 不得引用 update.sh / update-operation.py
   if (rel === 'release.sh') {
     const text = fs.readFileSync(full, 'utf8');
     if (text.includes('update.sh') || text.includes('update-operation.py')) {
@@ -255,25 +300,31 @@ for (const { rel, full } of files) {
     }
   }
 
-  // 公开合规与泄露扫描
-  if (full !== verifySelf && (scanExts.test(rel) || rel.endsWith('/.env.example'))) {
-    const lines = fs.readFileSync(full, 'utf8').split(/\r?\n/);
-    const isPublicDoc =
-      rel === 'README.md' || rel === 'CHANGELOG.md' || rel === 'apps/README.md' || rel.startsWith('docs/');
-    lines.forEach((line, idx) => {
-      for (const rule of FORBIDDEN_GLOBAL_PATTERNS) {
-        if (rule.pattern.test(line)) {
-          errors.push(`${rel}:${idx + 1} 命中禁止项 [${rule.label}] -> ${line.trim()}`);
-        }
-      }
-      if (isPublicDoc) {
-        for (const rule of FORBIDDEN_DOC_PATTERNS) {
+  // 全文件原始字节 PEM 私钥扫描 + 全部非二进制文本合规扫描
+  if (full !== verifySelf) {
+    const raw = fs.readFileSync(full);
+    if (PEM_KEY_RE.test(raw.toString('latin1'))) {
+      errors.push(`${rel} 命中禁止项 [私钥材料]`);
+    }
+    if (!BINARY_EXT_RE.test(rel)) {
+      const lines = raw.toString('utf8').split(/\r?\n/);
+      const isPublicDoc =
+        rel === 'README.md' || rel === 'CHANGELOG.md' || rel === 'apps/README.md' || rel.startsWith('docs/');
+      lines.forEach((line, idx) => {
+        for (const rule of FORBIDDEN_GLOBAL_PATTERNS) {
           if (rule.pattern.test(line)) {
-            errors.push(`${rel}:${idx + 1} 公开文档命中禁止项 [${rule.label}] -> ${line.trim()}`);
+            errors.push(`${rel}:${idx + 1} 命中禁止项 [${rule.label}] -> ${line.trim()}`);
           }
         }
-      }
-    });
+        if (isPublicDoc) {
+          for (const rule of FORBIDDEN_DOC_PATTERNS) {
+            if (rule.pattern.test(line)) {
+              errors.push(`${rel}:${idx + 1} 公开文档命中禁止项 [${rule.label}] -> ${line.trim()}`);
+            }
+          }
+        }
+      });
+    }
   }
 }
 

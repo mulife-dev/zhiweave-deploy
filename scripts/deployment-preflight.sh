@@ -21,7 +21,6 @@ Options:
   --root <dir>             magicPlatform root (default: script parent)
   --mode <mode>            deployment mode: release | development
   --domain <fqdn>          target base domain override
-  --oem <dir>              OEM directory containing oem.json
   --tls-dir <dir>          TLS secret directory (default: <root>/services/secret/tls)
   --require-tls            fail if TLS certificate/key pair is absent
   --skip-docker            skip Docker / Compose binary & image inspect checks
@@ -56,11 +55,6 @@ while [ "$#" -gt 0 ]; do
     --domain)
       [ "$#" -ge 2 ] || { echo "missing value for --domain" >&2; exit 2; }
       DOMAIN_OVERRIDE=$2
-      shift 2
-      ;;
-    --oem)
-      [ "$#" -ge 2 ] || { echo "missing value for --oem" >&2; exit 2; }
-      OEM_DIR=$2
       shift 2
       ;;
     --tls-dir)

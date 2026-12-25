@@ -71,17 +71,8 @@ if [ -n "${DOMAIN:-}" ]; then
   export DOMAIN
 fi
 
-# Preserve the active OEM identity. Invalid existing inputs stop reset before
-# any teardown; never silently replace them with packaged defaults.
-RESET_OEM_CONFIG=$(deployment_select_reset_oem_config "$OEM_RUNTIME_ROOT/oem.json" "$DEFAULT_OEM_CONFIG")
+deployment_validate_oem "$DEFAULT_OEM_CONFIG"
 docker compose version >/dev/null 2>&1 || { echo 'docker compose plugin is required' >&2; exit 1; }
-if [ "$RESET_OEM_CONFIG" = "$OEM_RUNTIME_ROOT/oem.json" ]; then
-  RESET_OEM_ROOT=$(mktemp -d "$ROOT/.reset-oem.XXXXXX")
-  cp -R "$OEM_RUNTIME_ROOT"/. "$RESET_OEM_ROOT"/
-  [ -f "$SERVICES_ENV" ] || { echo 'deployment environment is unavailable for OEM preflight' >&2; exit 1; }
-  compose --profile installer --env-file "$SERVICES_ENV" -f "$FOUNDATION_COMPOSE_FILE" run --pull never --rm --no-deps \
-    --entrypoint /var/app/oem-check magicinstaller "$RESET_OEM_ROOT" >/dev/null
-fi
 
 # A release reset is destructive, so prove that the package and its imported
 # images are complete before stopping services or deleting persistent state.
@@ -146,8 +137,4 @@ if deployment_is_development; then
 else
   echo 'Release deployment mode enforced; reset will verify immutable image digests.'
 fi
-if [ -n "$RESET_OEM_ROOT" ]; then
-  "$RESET_INITIALIZE" --oem "$RESET_OEM_ROOT/oem.json"
-else
-  "$RESET_INITIALIZE"
-fi
+"$RESET_INITIALIZE"

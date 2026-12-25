@@ -6,7 +6,7 @@
 
 1. 命令行参数 `--domain example.com`
 2. 环境变量 `DOMAIN=example.com`
-3. OEM 配置 `access.baseDomain`
+3. 平台内置默认域名配置
 
 ## 2. 证书模式
 

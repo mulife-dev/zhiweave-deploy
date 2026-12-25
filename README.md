@@ -1,6 +1,6 @@
 # 织新平台部署仓库（zhiweave-deploy）
 
-本仓库提供 **织新 ZhiWeave（织新平台）** 的正式部署脚本、静态服务编排、OEM 配置模板与对外运维文档。
+本仓库提供 **织新 ZhiWeave（织新平台）** 的正式部署脚本、静态服务编排、默认品牌配置与对外运维文档。
 
 - **官方网站**：[https://www.muidea.com/](https://www.muidea.com/)
 - **帮助中心**：[https://www.muidea.com/docs/](https://www.muidea.com/docs/)
@@ -34,7 +34,7 @@ zhiweave-deploy/
 ├── services/
 │   ├── compose/           # 核心服务、入口与可选 APM 编排
 │   ├── config/            # 静态配置模板
-│   ├── oem/               # 默认品牌 OEM 配置与素材
+│   ├── oem/               # 平台默认品牌资源
 │   ├── platform/          # 平台静态发布与部署声明
 │   ├── .env.example       # 环境变量模板
 │   └── runtime.env.example
@@ -76,7 +76,6 @@ ENABLE_APM=true ./start.sh                       # 同时启动监控栈（Prome
 - [文档总索引](docs/README.md)
 - [首次部署与日常启停指南](docs/deployment-guide.md)
 - [域名与 TLS 证书配置](docs/tls-and-domain.md)
-- [OEM 品牌定制](docs/oem-customization.md)
 - [停机备份与恢复](docs/backup-and-restore.md)
 - [离线发行包制作与交付](docs/offline-release.md)
 - [业务应用目录说明](apps/README.md)
