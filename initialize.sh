@@ -451,7 +451,6 @@ run_installer \
   --cas-service http://magiccas:8080 \
   --file-service http://magicfile:8080
 
-deployment_publish_builtin_runtime_images "$ROOT/services/secret" "$CORE_RUNTIME_ROOT" "$ROOT"
 wait_ready magicpanel
 
 validate_runtime_materialization "$DEPLOYMENT_ROOT" "$CORE_RUNTIME_ROOT" core || {

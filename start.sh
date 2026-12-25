@@ -236,10 +236,6 @@ compose_up "$ENV_FILE" "$FOUNDATION_COMPOSE_FILE" magicbase magiccas
 wait_ready magicbase
 wait_ready magiccas
 start_core_compose_directory "$CORE_ENV_FILE" "$ROOT/services/runtime/core/compose"
-if [ "$DEPLOYMENT_MODE" = development ] && [ -f "$ROOT/services/runtime/core/compose/magicPanel/docker-compose.yaml" ]; then
-  deployment_publish_builtin_runtime_images "$ROOT/services/secret" "$ROOT/services/runtime/core"
-  wait_ready magicpanel
-fi
 start_native_application_runtimes "$CORE_ENV_FILE" "$ROOT/services/runtime/native-resume.json"
 start_application_runtimes
 compose_up "$ENV_FILE" "$ENTRY_COMPOSE_FILE"
