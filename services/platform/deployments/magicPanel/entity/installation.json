@@ -35,7 +35,9 @@
     {"name":"createTime","description":"创建时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"createTime","primaryKey":false,"viewDeclare":["detail"],"constraint":"ro","defaultValue":"$referenceExtData.currentTimeStamp()"}},
     {"name":"updateTime","description":"更新时间","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"updateTime","primaryKey":false,"viewDeclare":["detail"],"defaultValue":"$referenceExtData.currentTimeStamp()"}},
     {"name":"instanceKey","description":"租户内唯一且不可变的应用实例标识","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"instanceKey","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
-    {"name":"instanceName","description":"应用实例显示名称","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"instanceName","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}}
+    {"name":"instanceName","description":"应用实例显示名称","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"instanceName","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"catalog","showName":"","description":"","type":{"name":"string","pkgPath":"","description":"","isPtr":false,"elemType":null},"spec":{"fieldName":"catalog","primaryKey":false,"valueDeclare":"","viewDeclare":["detail","lite"],"constraint":"","defaultValue":null}},
+    {"name":"tags","showName":"","description":"","type":{"name":"","pkgPath":"","description":"","isPtr":false,"elemType":{"name":"string","pkgPath":"","description":"","isPtr":false,"elemType":null}},"spec":{"fieldName":"tags","primaryKey":false,"valueDeclare":"","viewDeclare":["detail","lite"],"constraint":"","defaultValue":null}}
   ],
   "blockInfo": []
 }
