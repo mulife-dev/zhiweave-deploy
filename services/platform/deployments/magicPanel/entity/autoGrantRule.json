@@ -278,6 +278,29 @@
       }
     },
     {
+      "name": "grantMode",
+      "showName": "",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "grantMode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
       "name": "grantAccessLevel",
       "showName": "",
       "description": "",
