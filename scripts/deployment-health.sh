@@ -350,6 +350,13 @@ PY
             record_check PASS "$name" "HTTP $code ($tls_mode)"
           fi
           ;;
+        404)
+          if [ "$name" = "http_oidc_discovery" ] && [ ! -s "$body_file" ]; then
+            record_check PASS "$name" "HTTP $code ($tls_mode) default-off"
+          else
+            record_check FAIL "$name" "unexpected HTTP $code ($tls_mode) at $url"
+          fi
+          ;;
         *)
           record_check FAIL "$name" "unexpected HTTP $code ($tls_mode) at $url"
           ;;
