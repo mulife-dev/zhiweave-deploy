@@ -98,7 +98,7 @@ cp "$ROOT/services/.env.example" "$ROOT/services/runtime.env.example" "$RELEASE_
 # Canonical platform docs/ stay in the source tree; README.md carries offline
 # operational instructions, matching static delivery assembly.
 # Standard releases copy only formal apps/{releases,deployments}; simulated app
-# archives under apps/models and host runtime/data trees are never packaged.
+# archives under apps/model-apps and host runtime/data trees are never packaged.
 if [ -d "$ROOT/apps" ]; then
   mkdir -p "$RELEASE_PATH/apps"
   for directory in releases deployments; do
