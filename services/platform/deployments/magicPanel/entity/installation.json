@@ -39,7 +39,9 @@
     {"name":"catalog","showName":"","description":"","type":{"name":"string","pkgPath":"","description":"","isPtr":false,"elemType":null},"spec":{"fieldName":"catalog","primaryKey":false,"valueDeclare":"","viewDeclare":["detail","lite"],"constraint":"","defaultValue":null}},
     {"name":"tags","showName":"","description":"","type":{"name":"","pkgPath":"","description":"","isPtr":false,"elemType":{"name":"string","pkgPath":"","description":"","isPtr":false,"elemType":null}},"spec":{"fieldName":"tags","primaryKey":false,"valueDeclare":"","viewDeclare":["detail","lite"],"constraint":"","defaultValue":null}},
     {"name":"usageVisibility","description":"实例级可见使用范围策略（JSON）","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"usageVisibility","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
-    {"name":"usageVisibilityVersion","description":"可见使用范围策略乐观锁版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"usageVisibilityVersion","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":1}}
+    {"name":"usageVisibilityVersion","description":"可见使用范围策略乐观锁版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"usageVisibilityVersion","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":1}},
+    {"name":"standaloneEntryPolicy","description":"实例级独立入口与轻量集成策略（JSON）","type":{"name":"string","pkgPath":"","description":"","value":113,"isPtr":false,"elemType":null},"spec":{"fieldName":"standaloneEntryPolicy","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":null}},
+    {"name":"standaloneEntryPolicyVersion","description":"独立入口策略乐观锁版本","type":{"name":"int64","pkgPath":"","description":"","value":105,"isPtr":false,"elemType":null},"spec":{"fieldName":"standaloneEntryPolicyVersion","primaryKey":false,"viewDeclare":["detail","lite"],"defaultValue":1}}
   ],
   "blockInfo": []
 }
