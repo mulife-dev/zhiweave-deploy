@@ -269,7 +269,8 @@
         "/api/v1/web/auth/callback"
       ],
       "postLogoutRedirectPaths": [
-        "/login/"
+        "/login/",
+        "/api/v1/web/auth/post-logout"
       ]
     },
     {
